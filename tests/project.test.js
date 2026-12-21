@@ -43,6 +43,19 @@ test("public configuration validates numbers and origin", () => {
 test("calculator includes all charges and rejects inconsistent inputs", () => {
   const inputs = { depth: 300, rate: 80, casing: 40, price: 200, other: 500 };
   assert.match(estimate(inputs), /₹32,500.00/);
+  assert.match(
+    estimate({
+      ...inputs,
+      survey: 1500,
+      travel: 1000,
+      outer: 500,
+      fittings: 200,
+      flushing: 300,
+      taxes: 500,
+    }),
+    /₹36,500.00/,
+  );
+  assert.match(estimate({ ...inputs, survey: -1 }), /Check/);
   assert.match(estimate({ ...inputs, price: 0 }), /both/);
   assert.match(estimate({ ...inputs, casing: 301 }), /length/);
   assert.match(estimate({ ...inputs, rate: Infinity }), /Check/);

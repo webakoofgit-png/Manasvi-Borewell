@@ -1,7 +1,7 @@
 import { useState } from "react";
 import pages from "./content.json" with { type: "json" };
 import { Enquiry } from "./Delivery";
-import { estimate } from "./enquiries";
+import { estimate, extras } from "./enquiries";
 export function QuoteForm({ service, personRef }) {
   return (
     <Enquiry kind="quote">
@@ -74,10 +74,10 @@ export function Calculator() {
   const [result, setResult] = useState("");
   function calculate(e) {
     e.preventDefault();
-    const { depth, rate, casing, price, other } = Object.fromEntries(
+    const values = Object.fromEntries(
       [...new FormData(e.currentTarget)].map(([k, v]) => [k, Number(v)]),
     );
-    setResult(estimate({ depth, rate, casing, price, other }));
+    setResult(estimate(values));
   }
   return (
     <form id="cost" onSubmit={calculate} onInput={() => setResult("")}>
@@ -98,6 +98,25 @@ export function Calculator() {
           </label>
         );
       })}
+      <details>
+        <summary>Itemise extra charges (optional)</summary>
+        <p>
+          Enter totals in rupees. Leave out anything you already counted above.
+        </p>
+        {Object.entries(extras).map(([name, label]) => (
+          <label key={name}>
+            {label} (₹)
+            <input
+              type="number"
+              inputMode="decimal"
+              name={name}
+              min="0"
+              max="10000000"
+              step="0.01"
+            />
+          </label>
+        ))}
+      </details>
       <button className="btn">Calculate total</button>
       <output aria-live="polite">{result}</output>
       <p>For planning only. Manasvi Borewell has not quoted these rates.</p>

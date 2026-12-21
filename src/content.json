@@ -1,4 +1,36 @@
 {
+  "well-options": {
+    "title": "Borewell inspections, cleaning, recharge and tubewells | Manasvi Borewell",
+    "description": "Prepare questions about camera scanning, cleaning, groundwater recharge and tubewell drilling before requesting a site assessment.",
+    "label": "Well planning",
+    "heading": "Which option fits your site?",
+    "intro": "Start with the problem you want to solve. Ask about availability and site requirements before booking specialist work.",
+    "tag": "Questions to ask",
+    "section": "New well or existing borewell?",
+    "copy": "For an existing well, share the drilling year, depth, pump details and what has changed. For a new well, describe the plot, nearby wells and how much water you need.",
+    "steps": [
+      [
+        "Borewell camera scanning",
+        "If a pump gets stuck or you suspect an obstruction, ask whether a camera can reach the affected section. Request a recording with depth markers so you can review the findings before agreeing to repairs."
+      ],
+      [
+        "Borewell cleaning",
+        "Note when sand or cloudy water first appeared and whether the flow changed. Ask how the contractor will identify the cause, handle removed sediment and compare flow before and after cleaning."
+      ],
+      [
+        "Groundwater recharge",
+        "Bring a sketch of the roof, drains and existing wells. Ask a groundwater specialist to assess runoff quality, filtration, maintenance and the suitability of a separate recharge structure for your plot."
+      ],
+      [
+        "Tubewell drilling",
+        "If nearby wells pass through sand or gravel, ask how the ground conditions affect the proposed design. Request separate prices for drilling, casing and any screens or gravel pack the contractor recommends."
+      ]
+    ],
+    "links": [
+      ["contact", "Ask about your site"],
+      ["well-records", "Gather your well records"]
+    ]
+  },
   "about": {
     "title": "Manasvi Borewell | Manasvi Borewell",
     "description": "Borewell planning and drilling for homes, farms and commercial properties.",
@@ -257,6 +289,12 @@
     "intro": "Plan access, compare drilling quotes and know which records to keep.",
     "articles": [
       [
+        "well-options",
+        "Well planning",
+        "Which option fits your site?",
+        "Questions to ask about camera inspections, cleaning, recharge and tubewell drilling."
+      ],
+      [
         "compare-quotes",
         "Pricing",
         "How to compare borewell quotations",
@@ -345,7 +383,7 @@
     "intro": "Use the rates from your own quotation to estimate the total in rupees.",
     "tag": "Manasvi Borewell",
     "section": "What goes into the price?",
-    "copy": "Compare quotes for the same bore diameter and planned depth. If the rate changes by depth, add the cost of each section and divide by the total feet drilled. Enter that average rate below. Include transport, flushing and applicable taxes under other charges only if the quoted rates exclude them.",
+    "copy": "Compare quotes for the same bore diameter and depth. If rates vary by depth, divide the total drilling cost by the planned footage to find the average rate. Check whether fuel and labour are included. Add only charges that the contractor lists separately.",
     "links": [
       ["compare-quotes", "How to compare quotations"],
       ["borewell-casing", "Understand casing costs"]

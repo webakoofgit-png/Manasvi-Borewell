@@ -307,3 +307,34 @@ cite {
 .split .more {
   margin-right: 12px;
 }
+.well-options {
+  background: #062648;
+  color: white;
+}
+.well-options .tag,
+.well-options summary::after {
+  color: #f1ba52;
+}
+.well-options p {
+  color: #d8e8fc;
+}
+.well-options .more {
+  color: #80dafa;
+}
+.well-options details {
+  border-color: #ffffff40;
+}
+.well-options .split {
+  row-gap: 24px;
+}
+#cost details {
+  padding-bottom: 12px;
+}
+#cost summary {
+  color: var(--blue);
+  padding: 8px 0;
+}
+#cost details label {
+  display: block;
+  margin-top: 12px;
+}

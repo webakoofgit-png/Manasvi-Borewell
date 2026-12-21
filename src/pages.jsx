@@ -19,6 +19,29 @@ export function QuoteButton({ open }) {
     </button>
   );
 }
+function WellOptions() {
+  const guide = pages["well-options"];
+  return (
+    <section className="well-options">
+      <div className="wrap section split">
+        <div>
+          <div className="tag">{guide.label}</div>
+          <h2>{guide.heading}</h2>
+          <p>{guide.intro}</p>
+          <More link={["well-options", "See the full checklist"]} />
+        </div>
+        <div>
+          {guide.steps.map(([name, text]) => (
+            <details key={name} name="well-options">
+              <summary>{name}</summary>
+              <p>{text}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 function Services({ home }) {
   return (
     <section className="wrap section" id={home ? "services" : undefined}>
@@ -91,6 +114,7 @@ function Home({ open }) {
         </div>
       </div>
       <Services home />
+      <WellOptions />
       <section className="wash">
         <div className="wrap section">
           <div className="tag">Project gallery</div>
@@ -117,6 +141,10 @@ function Home({ open }) {
         <div>
           <div className="tag">{data.tag}</div>
           <h2>{data.section}</h2>
+          <p>
+            Check the drilling rate, casing and one-off charges for the survey,
+            transport and flushing. Use the calculator to see how they add up.
+          </p>
           <More link={data.links[0]} />
         </div>
         <div className="topics">
@@ -249,7 +277,10 @@ export function Page(props) {
         </div>
       </section>
       {id === "services" ? (
-        <Services />
+        <>
+          <Services />
+          <WellOptions />
+        </>
       ) : id === "projects" ? (
         <Projects />
       ) : id === "knowledge" ? (

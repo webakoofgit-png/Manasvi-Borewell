@@ -48,9 +48,18 @@ export function message(d) {
     .join("\n")
     .trim();
 }
-export function estimate({ depth, rate, casing, price, other }) {
+export const extras = {
+  survey: "Groundwater survey",
+  travel: "Transport and labour",
+  outer: "Additional outer casing",
+  fittings: "Welding, collar and cap",
+  flushing: "Water injection and flushing",
+  taxes: "Taxes",
+};
+export function estimate({ depth, rate, casing, price, other, ...items }) {
+  const amounts = Object.keys(extras).map((key) => items[key] ?? 0);
   if (
-    ![depth, rate, casing, price, other].every(
+    ![depth, rate, casing, price, other, ...amounts].every(
       (x) => Number.isFinite(x) && x >= 0 && x <= 10000000,
     ) ||
     !depth ||
@@ -67,5 +76,6 @@ export function estimate({ depth, rate, casing, price, other }) {
     style: "currency",
     currency: "INR",
   }).format;
-  return `Estimated total ${money(drilling + pipe + other)}\nDrilling ${money(drilling)} · Casing ${money(pipe)} · Other ${money(other)}`;
+  const additional = amounts.reduce((sum, value) => sum + value, other);
+  return `Estimated total ${money(drilling + pipe + additional)}\nDrilling ${money(drilling)} · Casing ${money(pipe)} · Additional charges ${money(additional)}`;
 }

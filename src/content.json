@@ -1,0 +1,617 @@
+{
+  "about": {
+    "title": "Manasvi Borewell | Manasvi Borewell",
+    "description": "Borewell planning and drilling for homes, farms and commercial properties.",
+    "label": "About us",
+    "heading": "Manasvi Borewell",
+    "intro": "Borewell planning and drilling for homes, farms and commercial properties.",
+    "tag": "Manasvi Borewell",
+    "section": "Where do you need water?",
+    "copy": "For a household, the challenge may be getting equipment through a narrow gate. For a farmer, it may be matching water supply to the growing season. We start with how you’ll use the water and what your site allows.",
+    "steps": [
+      [
+        "Start with the site",
+        "Share your location, access constraints and any nearby well records. These details help us discuss possible drilling points."
+      ],
+      [
+        "Make the costs clear",
+        "Ask for drilling rates by depth, casing costs and transport charges before agreeing to the work."
+      ],
+      [
+        "Understand the result",
+        "Depth alone cannot tell you how much water you have. Ask for a record of the final depth and the measured water flow."
+      ]
+    ],
+    "links": [
+      ["services", "Find your service"],
+      ["process", "Our drilling process"]
+    ]
+  },
+  "agricultural": {
+    "title": "Agricultural drilling | Manasvi Borewell",
+    "description": "Plan irrigation around your crops, field layout and seasonal water needs.",
+    "label": "Our services",
+    "heading": "Agricultural drilling",
+    "intro": "Plan irrigation around your crops, field layout and seasonal water needs.",
+    "tag": "Site checklist",
+    "section": "Plan your project",
+    "service": "Agricultural drilling",
+    "steps": [
+      [
+        "Describe the growing season",
+        "List the crops, cultivated area and months when irrigation demand is highest. Include any ponds or wells you already use."
+      ],
+      [
+        "Trace the access route",
+        "Note narrow farm tracks, soft ground and crossings between fields. Share a photo of the route from the main road."
+      ],
+      [
+        "Map your irrigation network",
+        "Mark the field boundaries, storage tank and existing irrigation lines. A yield test after drilling helps guide pump selection."
+      ]
+    ],
+    "links": [["services", "All services"]]
+  },
+  "commercial": {
+    "title": "Commercial drilling | Manasvi Borewell",
+    "description": "Coordinate drilling with construction, deliveries and day-to-day operations.",
+    "label": "Our services",
+    "heading": "Commercial drilling",
+    "intro": "Coordinate drilling with construction, deliveries and day-to-day operations.",
+    "tag": "Site checklist",
+    "section": "Plan your project",
+    "service": "Commercial drilling",
+    "steps": [
+      [
+        "Define the water use",
+        "Separate construction needs from ongoing demand for facilities or production. Include expected operating hours."
+      ],
+      [
+        "Identify work zones",
+        "Share the site plan, entry points, buried services and vehicle routes. Mark areas that must stay open during drilling."
+      ],
+      [
+        "Coordinate the work",
+        "Name the site supervisor and list access restrictions, delivery windows and any documentation the project requires."
+      ],
+      [
+        "Plan multiple drilling points",
+        "For a factory or phased development, label each proposed point on the layout. Request separate depth and casing records for each borewell and clarify how the contractor charges for moving the rig between points."
+      ]
+    ],
+    "links": [["services", "All services"]]
+  },
+  "compare-quotes": {
+    "title": "How to compare borewell quotations | Manasvi Borewell",
+    "description": "Use the same planned depth and casing length for each estimate.",
+    "label": "Knowledge centre",
+    "heading": "How to compare borewell quotations",
+    "intro": "Use the same planned depth and casing length for each estimate.",
+    "tag": "Manasvi Borewell",
+    "section": "In this guide",
+    "copy": "Check how depth bands work · Compare casing on equal terms · Find the extras",
+    "steps": [
+      [
+        "Check how depth bands work",
+        "For a proposed 350 ft borewell, a quote may give one rate for the first 200 ft and another for the next 150 ft. Ask whether the higher rate applies only to the extra footage or to the entire borewell."
+      ],
+      [
+        "Compare casing on equal terms",
+        "Check the diameter, material, thickness and length included. A lower rate per foot can reflect a different specification. Ask who measures the installed length."
+      ],
+      [
+        "Find the extras",
+        "List transport, flushing, testing, taxes and any site cleanup separately. Ask what you would pay if drilling stops early or produces too little water."
+      ]
+    ],
+    "links": [
+      ["borewell-casing", "Compare steel and PVC casing"],
+      ["pricing", "Calculate your estimate"]
+    ]
+  },
+  "contact": {
+    "title": "Contact Manasvi Borewell | Request a quotation",
+    "description": "Prepare a borewell quotation request for your site.",
+    "label": "Contact us",
+    "heading": "Request a quotation",
+    "intro": "Tell us where you need water and what you plan to use it for.",
+    "tag": "Your enquiry",
+    "section": "Tell us about your site",
+    "copy": "Include gate width, nearby well depths or previous survey findings if you know them.",
+    "links": [["services", "Compare services"]]
+  },
+  "faq": {
+    "title": "Borewell FAQs | Manasvi Borewell",
+    "description": "Answers about drilling costs, depth, site access and groundwater.",
+    "label": "FAQs",
+    "heading": "Before you drill",
+    "intro": "Common questions about site preparation, pricing and water availability.",
+    "tag": "Borewell guide",
+    "section": "Common questions",
+    "links": [["contact", "Ask about your site"]],
+    "faq": [
+      [
+        "How much does a borewell cost?",
+        "Drilling rates can change with depth and diameter. Casing length, transport and site access also affect the total. Ask for each item separately in your quotation."
+      ],
+      [
+        "How deep will we need to drill?",
+        "Nearby borewell records can help estimate depth. Rock layers and water-bearing fractures vary even between neighbouring plots."
+      ],
+      [
+        "Does a survey guarantee water?",
+        "No. A survey helps identify promising locations. Only drilling and testing can show how much water a borewell produces."
+      ],
+      [
+        "Can a rig enter a narrow plot?",
+        "It depends on road width, turning space and overhead clearance. Include these measurements in your enquiry so we can assess access."
+      ],
+      [
+        "What should I include in a quote request?",
+        "Share your location, intended water use and any access restrictions. If you have a survey report, mention the recommended point and estimated depth."
+      ],
+      [
+        "When should I choose a pump?",
+        "Wait until you have the final depth, pumping water level and tested yield. These help a pump specialist size the system for your site."
+      ],
+      [
+        "Can two nearby borewells produce different amounts of water?",
+        "Yes. Fractures in hard rock can vary over a short distance. Ask for measured yield and seasonal water levels when comparing nearby wells. Depth alone does not tell you how much water a well will supply."
+      ],
+      [
+        "What should an apartment association prepare?",
+        "Collect existing water bills, tanker deliveries, storage capacity and well records. Send the building layout and name the person who can approve changes to the work."
+      ],
+      [
+        "How do I compare drilling contractors?",
+        "Ask for a written scope, a comparable project reference and a breakdown of drilling, casing and transport charges. Confirm how the crew will measure depth and document any changes."
+      ],
+      [
+        "Should I deepen a borewell if the supply drops?",
+        "First gather the original drilling log, recent water levels and pump service history. Ask a specialist to review the change in performance before deciding whether to deepen the well."
+      ]
+    ]
+  },
+  "groundwater-survey": {
+    "title": "Groundwater survey | Manasvi Borewell",
+    "description": "Compare possible drilling locations before bringing a rig to your site.",
+    "label": "Our services",
+    "heading": "Groundwater survey",
+    "intro": "Compare possible drilling locations before bringing a rig to your site.",
+    "tag": "Site checklist",
+    "section": "Plan your project",
+    "service": "Groundwater survey",
+    "steps": [
+      [
+        "Collect local records",
+        "If available, share depths, seasonal water levels and yield information from nearby wells. Include any earlier drilling attempts on your plot."
+      ],
+      [
+        "Compare potential points",
+        "A survey considers local geology alongside the available space. A promising point must also have enough clearance for the drilling equipment."
+      ],
+      [
+        "Ask what the survey shows",
+        "If the report includes electrical resistivity readings, ask which changes in the ground could explain the results and how nearby well records support the recommended point."
+      ],
+      [
+        "Understand the limits",
+        "A survey cannot guarantee water or predict an exact drilling depth. Discuss the budget and when to reassess progress before drilling begins."
+      ]
+    ],
+    "links": [["services", "All services"]]
+  },
+  "index": {
+    "title": "Manasvi Borewell | Borewell Drilling & Groundwater Surveys",
+    "description": "Plan a borewell for your home, farm or commercial site. Explore drilling services and prepare a quotation request with Manasvi Borewell.",
+    "tag": "Planning your borewell",
+    "section": "Before you book a rig",
+    "links": [["knowledge", "Visit the knowledge centre"]],
+    "values": [
+      ["droplets", "Water", "is life"],
+      ["settings", "Technology", "is strength"],
+      ["shield-check", "Quality", "is trust"],
+      ["chart-no-axes-combined", "Growth", "is our goal"]
+    ],
+    "topics": [
+      ["locations", "Ask about your location"],
+      ["pricing", "Calculate drilling costs"],
+      ["compact-drilling", "Check access for a narrow plot"],
+      ["borewell-casing", "Compare casing materials"],
+      ["machinery", "Compare drilling equipment"],
+      ["about", "Meet Manasvi Borewell"],
+      ["testimonials", "Customer feedback"]
+    ],
+    "cards": [
+      [
+        "residential",
+        "house",
+        "Residential drilling",
+        "For houses and apartments. Share your gate width and overhead clearance so we can plan rig access."
+      ],
+      [
+        "agricultural",
+        "wheat",
+        "Agricultural drilling",
+        "For fields and orchards. Tell us about your crops, irrigation needs and access roads."
+      ],
+      [
+        "commercial",
+        "factory",
+        "Commercial drilling",
+        "For factories, offices and construction sites. Plan equipment access around ongoing work."
+      ],
+      [
+        "groundwater-survey",
+        "scan-line",
+        "Groundwater survey",
+        "Compare possible drilling points using local geology and information from nearby wells."
+      ]
+    ]
+  },
+  "knowledge": {
+    "title": "Knowledge centre | Manasvi Borewell",
+    "description": "Read practical guides to apartment borewells, compact rigs, casing materials, site access, quotations and drilling records.",
+    "label": "Blog & guides",
+    "heading": "Knowledge centre",
+    "intro": "Plan access, compare drilling quotes and know which records to keep.",
+    "articles": [
+      [
+        "compare-quotes",
+        "Pricing",
+        "How to compare borewell quotations",
+        "Use the same planned depth and casing length for each estimate."
+      ],
+      [
+        "site-access",
+        "Site planning",
+        "What to photograph before drilling",
+        "Three views help a drilling crew understand access before visiting."
+      ],
+      [
+        "well-records",
+        "After drilling",
+        "What to keep after drilling",
+        "A simple site record can help with future pump selection and maintenance."
+      ],
+      [
+        "apartment-borewells",
+        "Shared properties",
+        "Planning a borewell for an apartment complex",
+        "Give the residents’ association a clear picture of water demand, access and costs before approving a quotation."
+      ],
+      [
+        "compact-drilling",
+        "Site access",
+        "Can a compact rig reach your site?",
+        "A narrow gate is only one part of the route. Check the approach, the work area and space for support equipment."
+      ],
+      [
+        "borewell-casing",
+        "Materials",
+        "How to compare steel and PVC casing",
+        "Check what each pipe is meant to support before comparing the price per foot."
+      ]
+    ]
+  },
+  "locations": {
+    "title": "Do we cover your area? | Manasvi Borewell",
+    "description": "Share your village or town and district to ask about local availability.",
+    "label": "Service locations",
+    "heading": "Do we cover your area?",
+    "intro": "Share your village or town and district to ask about local availability.",
+    "tag": "Manasvi Borewell",
+    "section": "Check before you book",
+    "copy": "Coverage depends on the route, equipment and schedule. Include a nearby landmark if your site is outside town. Ask about transport costs and available dates when you send your enquiry.",
+    "links": [["machinery", "Check equipment access"]]
+  },
+  "machinery": {
+    "title": "Machinery & technology | Manasvi Borewell",
+    "description": "The entrance, available working space and ground conditions all influence equipment selection.",
+    "label": "Equipment guide",
+    "heading": "Machinery & technology",
+    "intro": "The entrance, available working space and ground conditions all influence equipment selection.",
+    "tag": "Manasvi Borewell",
+    "section": "Which rig fits your site?",
+    "copy": "Send a photo looking in from the access road and another from the proposed drilling point. Include the gate width and any bends along the approach. Confirm availability and clearance before scheduling equipment.",
+    "steps": [
+      [
+        "Truck-mounted drilling rig",
+        "A truck carries the mast, drill head and rods to the site. The crew needs turning room, a suitable working surface and clearance above the mast."
+      ],
+      [
+        "Compact drilling rig",
+        "A smaller rig may suit a courtyard or narrow entrance. Check where the support vehicle can park and whether hoses can reach the drilling point."
+      ],
+      [
+        "Air compressor",
+        "In air drilling, compressed air carries rock fragments out of the borehole. The compressor may travel on a separate vehicle."
+      ],
+      [
+        "Casing and drill rods",
+        "Rods transfer motion to the drill bit. Casing stays in the borewell to support loose sections. Ask which casing material and diameter the quotation covers."
+      ]
+    ],
+    "links": [
+      ["contact", "Discuss site access"],
+      ["compact-drilling", "Check access for a compact rig"]
+    ]
+  },
+  "pricing": {
+    "title": "Borewell cost calculator | Manasvi Borewell",
+    "description": "Use the rates from your own quotation to estimate the total in rupees.",
+    "label": "Drilling pricing",
+    "heading": "Borewell cost calculator",
+    "intro": "Use the rates from your own quotation to estimate the total in rupees.",
+    "tag": "Manasvi Borewell",
+    "section": "What goes into the price?",
+    "copy": "Compare quotes for the same bore diameter and planned depth. If the rate changes by depth, add the cost of each section and divide by the total feet drilled. Enter that average rate below. Include transport, flushing and applicable taxes under other charges only if the quoted rates exclude them.",
+    "links": [
+      ["compare-quotes", "How to compare quotations"],
+      ["borewell-casing", "Understand casing costs"]
+    ]
+  },
+  "process": {
+    "title": "Our drilling process | Manasvi Borewell",
+    "description": "See what happens before, during and after borewell drilling.",
+    "label": "Our process",
+    "heading": "From site to borewell",
+    "intro": "Here’s what to discuss at each stage, from the first enquiry to the final yield check.",
+    "tag": "Step by step",
+    "section": "How drilling works",
+    "steps": [
+      [
+        "Share your requirements",
+        "Tell us where the site is, how you plan to use the water and whether any borewells already exist nearby."
+      ],
+      [
+        "Review the drilling point",
+        "Discuss ground conditions, access for the rig and whether a groundwater survey would help narrow down the options."
+      ],
+      [
+        "Agree on the quotation",
+        "Review rates for each depth range, casing, transport and flushing. Agree on a point to stop and review costs if drilling needs to go deeper."
+      ],
+      [
+        "Drill and install casing",
+        "The crew drills in stages and installs casing where needed to support loose ground. Keep a record of drilling depth and casing length."
+      ],
+      [
+        "Review the results",
+        "After flushing, review the depth and measured water flow. Use the results to discuss pump selection and storage."
+      ]
+    ],
+    "links": [["faq", "Common questions"]]
+  },
+  "projects": {
+    "title": "Projects & gallery | Manasvi Borewell",
+    "description": "Explore illustrated examples of home, farm and commercial drilling sites.",
+    "label": "Project gallery",
+    "heading": "Drilling site examples",
+    "intro": "See how the same job changes from a courtyard to an open field.",
+    "scenes": [
+      {
+        "name": "Residential drilling",
+        "text": "A courtyard may have ample floor space but a narrow approach. Measure the tightest turn as well as the gate and check for low balconies.",
+        "alt": "Compact rig outside a house",
+        "service": "residential",
+        "photo": "home.webp",
+        "illustration": true
+      },
+      {
+        "name": "Agricultural drilling",
+        "text": "Open fields give a truck room to turn, but the last stretch of farm track can limit access after rain. Mark the firmest approach on a map.",
+        "alt": "Truck-mounted rig in a field",
+        "service": "agricultural",
+        "photo": "farm.webp",
+        "illustration": true
+      },
+      {
+        "name": "Commercial drilling",
+        "text": "At an active warehouse, parked equipment and deliveries compete for space. Identify a separate route for the rig and a place to store drilling pipes.",
+        "alt": "Drilling pipes at an industrial site",
+        "service": "commercial",
+        "photo": "industry.webp",
+        "illustration": true
+      }
+    ]
+  },
+  "residential": {
+    "title": "Residential drilling | Manasvi Borewell",
+    "description": "Plan a borewell for a house, apartment building or shared residential plot.",
+    "label": "Our services",
+    "heading": "Residential drilling",
+    "intro": "Plan a borewell for a house, apartment building or shared residential plot.",
+    "tag": "Site checklist",
+    "section": "Plan your project",
+    "service": "Residential drilling",
+    "steps": [
+      [
+        "Measure the entrance",
+        "Note the narrowest gate width, the width of the approach road and any sharp turns. Photos help show where a rig could park."
+      ],
+      [
+        "Check the space above the site",
+        "Mark balconies, trees and overhead lines on a simple sketch. Include space for the support vehicle and drilling pipes."
+      ],
+      [
+        "Plan for shared access",
+        "For an apartment building, agree on a work window with residents and identify where drilling water and debris can be collected."
+      ]
+    ],
+    "links": [
+      ["services", "All services"],
+      ["apartment-borewells", "Guide for apartment associations"]
+    ]
+  },
+  "services": {
+    "title": "Borewell services | Manasvi Borewell",
+    "description": "Explore drilling for homes, farms and businesses, or start with a groundwater survey.",
+    "label": "Our services",
+    "heading": "Borewell services",
+    "intro": "Choose your site type to see what to prepare before you request a quote."
+  },
+  "site-access": {
+    "title": "What to photograph before drilling | Manasvi Borewell",
+    "description": "Three views help a drilling crew understand access before visiting.",
+    "label": "Knowledge centre",
+    "heading": "What to photograph before drilling",
+    "intro": "Three views help a drilling crew understand access before visiting.",
+    "tag": "Manasvi Borewell",
+    "section": "In this guide",
+    "copy": "From the road · Through the gate · Across the drilling area",
+    "steps": [
+      [
+        "From the road",
+        "Photograph the approach in both directions. Include the turn into your property and note the narrowest point along the route."
+      ],
+      [
+        "Through the gate",
+        "Capture the full opening, including pillars, arches and nearby walls. Add the clear width and height in your message."
+      ],
+      [
+        "Across the drilling area",
+        "Show the space around the proposed point, including overhead obstructions. Mark where the rig and support truck could park. Avoid sharing unrelated personal details in photos."
+      ]
+    ],
+    "links": [
+      ["knowledge", "All articles"],
+      ["compact-drilling", "Assess a narrow site"]
+    ]
+  },
+  "testimonials": {
+    "title": "Customer feedback | Manasvi Borewell",
+    "description": "Have you worked with Manasvi Borewell? Tell us how your project went.",
+    "label": "Customer feedback",
+    "heading": "Customer feedback",
+    "intro": "Have you worked with Manasvi Borewell? Tell us how your project went.",
+    "tag": "Manasvi Borewell",
+    "section": "Share your experience",
+    "copy": "Tell us about the quotation, site preparation or drilling work. Feedback stays private unless you agree to publication.",
+    "links": [["contact", "Ask about a project"]]
+  },
+  "well-records": {
+    "title": "What to keep after drilling | Manasvi Borewell",
+    "description": "A simple site record can help with future pump selection and maintenance.",
+    "label": "Knowledge centre",
+    "heading": "What to keep after drilling",
+    "intro": "A simple site record can help with future pump selection and maintenance.",
+    "tag": "Manasvi Borewell",
+    "section": "In this guide",
+    "copy": "Mark the location · Record the construction · Save the test conditions",
+    "steps": [
+      [
+        "Mark the location",
+        "Save a sketch showing the borewell relative to two fixed landmarks. Keep the work date, contractor details and project invoice together."
+      ],
+      [
+        "Record the construction",
+        "Ask for the finished depth, bore diameter and casing length. Keep a copy of the drilling log if available."
+      ],
+      [
+        "Save the test conditions",
+        "Record the flow rate, measurement units, date and test duration. If water levels were measured before and during pumping, keep both readings with the test results."
+      ]
+    ],
+    "links": [
+      ["knowledge", "All articles"],
+      ["process", "See the drilling process"]
+    ]
+  },
+  "apartment-borewells": {
+    "title": "Planning a borewell for an apartment complex | Manasvi Borewell",
+    "description": "Give the residents’ association a clear picture of water demand, access and costs before approving a quotation.",
+    "label": "Knowledge centre",
+    "heading": "Planning a borewell for an apartment complex",
+    "intro": "Give the residents’ association a clear picture of water demand, access and costs before approving a quotation.",
+    "tag": "Shared properties",
+    "section": "Start with the shortfall",
+    "copy": "A building with 60 flats may need extra water only during summer. Record how much the existing supply falls short on those days and how much storage is available.",
+    "steps": [
+      [
+        "Gather the building records",
+        "Bring recent tanker invoices, tank capacities and any pump or borewell logs. Note when supply falls short and whether the pattern changes during the year."
+      ],
+      [
+        "Mark shared spaces",
+        "On a site plan, show the entrance, basement, underground tanks and utility routes. Ask the building engineer and drilling contractor to review the proposed working area together."
+      ],
+      [
+        "Agree on a work window",
+        "Identify parking spaces that may need to be vacated. Tell residents which entrance will remain available and who will answer questions on the day."
+      ],
+      [
+        "Set a spending limit",
+        "Decide who can approve additional drilling or casing. Ask for a written breakdown that the committee can compare with the final measurements."
+      ]
+    ],
+    "links": [
+      ["knowledge", "All guides"],
+      ["residential", "Residential drilling checklist"]
+    ]
+  },
+  "compact-drilling": {
+    "title": "Can a compact rig reach your site? | Manasvi Borewell",
+    "description": "A narrow gate is only one part of the route. Check the approach, the work area and space for support equipment.",
+    "label": "Knowledge centre",
+    "heading": "Can a compact rig reach your site?",
+    "intro": "A narrow gate is only one part of the route. Check the approach, the work area and space for support equipment.",
+    "tag": "Site access",
+    "section": "What does “Robo” mean?",
+    "copy": "Some contractors use this name for a compact tracked rig. Ask which machine they propose and what space it needs when travelling and when set up to drill.",
+    "steps": [
+      [
+        "Trace the route from the road",
+        "Measure the narrowest opening and mark sharp turns, steps and changes in level. A wide gate can still be difficult to enter from a narrow lane."
+      ],
+      [
+        "Check the drilling position",
+        "Photograph balconies, roofs and other overhead obstructions from ground level. Ask the contractor to confirm the clearance needed to raise the mast and handle drill rods."
+      ],
+      [
+        "Plan for support equipment",
+        "Show where the compressor vehicle could stand and how hoses would reach the rig. Identify shared paths or driveways that must stay open."
+      ],
+      [
+        "Confirm feasibility before booking",
+        "Request a site inspection and ask whether the proposed setup changes the bore diameter, achievable depth or mobilisation cost."
+      ]
+    ],
+    "links": [
+      ["knowledge", "All guides"],
+      ["site-access", "Photos to prepare for a site visit"]
+    ]
+  },
+  "borewell-casing": {
+    "title": "How to compare steel and PVC casing | Manasvi Borewell",
+    "description": "Check what each pipe is meant to support before comparing the price per foot.",
+    "label": "Knowledge centre",
+    "heading": "How to compare steel and PVC casing",
+    "intro": "Check what each pipe is meant to support before comparing the price per foot.",
+    "tag": "Materials",
+    "section": "What is casing?",
+    "copy": "Casing is the pipe that remains in the borehole to support unstable sections. Two quotations for the same drilling depth can allow for different lengths of pipe.",
+    "steps": [
+      [
+        "Identify each pipe",
+        "Ask the contractor to list inner and outer pipes separately if both are proposed. Record the material, diameter, wall thickness and rate for each."
+      ],
+      [
+        "Ask why the material fits",
+        "Mild steel (MS) and PVC have different strengths and corrosion characteristics. Ask how the proposed pipe suits the ground conditions and water chemistry at your site."
+      ],
+      [
+        "Agree on how length is measured",
+        "A quotation may assume 40 ft of casing. If 55 ft is installed, the extra cost at the same rate is 15 times the quoted price per foot. Confirm who approves that increase."
+      ],
+      [
+        "Keep the installation details",
+        "Ask for the actual length and specification of each pipe on the completion record. Check whether joints, lowering and transport are included in the price."
+      ]
+    ],
+    "links": [
+      ["knowledge", "All guides"],
+      ["compare-quotes", "Compare complete quotations"]
+    ]
+  }
+}

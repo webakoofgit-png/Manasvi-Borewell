@@ -1,0 +1,81 @@
+dialog {
+  padding: 32px 24px;
+  border: none;
+  border-radius: 20px;
+  color: inherit;
+  width: min(94%, 460px);
+  max-height: 94dvh;
+}
+dialog::backdrop {
+  background: #021d38a8;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+#close {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 44px;
+  height: 44px;
+}
+dialog .tag {
+  justify-content: start;
+  font-size: 10px;
+}
+dialog h2 {
+  font-size: 28px;
+  margin-bottom: 18px;
+}
+form {
+  display: grid;
+  gap: 12px;
+  font-size: 14px;
+}
+label {
+  font-weight: 600;
+}
+input,
+select,
+textarea {
+  display: block;
+  border: 1px solid #c6d3df;
+  background: white;
+  color: inherit;
+  font: 400 16px Inter;
+  width: 100%;
+  padding: 11px;
+  margin-top: 4px;
+  border-radius: 8px;
+}
+output {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+output:empty {
+  display: none;
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+fieldset p {
+  font-size: 13px;
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+output {
+  white-space: pre-line;
+}
+input,
+textarea,
+select,
+button {
+  scroll-margin-block: 105px;
+}

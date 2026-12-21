@@ -1,0 +1,71 @@
+export const limits = {
+  quote: { person: 70, place: 100, service: 100, notes: 450 },
+  coverage: { town: 80, region: 100, landmark: 300 },
+  feedback: { customer: 80, place: 100, review: 800 },
+};
+export function validate(input, services) {
+  if (typeof input?.kind !== "string" || !Object.hasOwn(limits, input.kind))
+    return null;
+  const { kind } = input;
+  const record = { kind };
+  for (const [field, max] of Object.entries({
+    ...limits[kind],
+    callback: 25,
+  })) {
+    const value = input[field] ?? "";
+    if (
+      typeof value !== "string" ||
+      value.length > max ||
+      (!value.trim() && !["notes", "landmark"].includes(field))
+    )
+      return null;
+    record[field] = value.trim();
+  }
+  if (
+    !/^\+?[\d() -]+$/.test(record.callback) ||
+    !/^\d{8,15}$/.test(record.callback.replace(/\D/g, ""))
+  )
+    return null;
+  if (
+    kind === "quote" &&
+    !["Help me choose", ...services].includes(record.service)
+  )
+    return null;
+  return record;
+}
+export function message(d) {
+  if (d.kind === "coverage")
+    return `Does Manasvi Borewell serve ${d.town}, ${d.region}? Please confirm availability and transport charges. ${d.landmark}`.trim();
+  if (d.kind === "feedback")
+    return `Feedback for Manasvi Borewell from ${d.customer} regarding ${d.place}: ${d.review}`;
+  return [
+    "Hello Manasvi Borewell, I would like a quotation.",
+    "Name: " + d.person,
+    "Site: " + d.place,
+    "Service: " + d.service,
+    d.notes,
+  ]
+    .join("\n")
+    .trim();
+}
+export function estimate({ depth, rate, casing, price, other }) {
+  if (
+    ![depth, rate, casing, price, other].every(
+      (x) => Number.isFinite(x) && x >= 0 && x <= 10000000,
+    ) ||
+    !depth ||
+    !rate
+  )
+    return "Check the drilling depth and rates.";
+  if (casing > depth)
+    return "Check the casing length against the drilling depth.";
+  if (Boolean(casing) !== Boolean(price))
+    return "Enter both the casing length and casing rate.";
+  const drilling = depth * rate,
+    pipe = casing * price;
+  const money = new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+  }).format;
+  return `Estimated total ${money(drilling + pipe + other)}\nDrilling ${money(drilling)} · Casing ${money(pipe)} · Other ${money(other)}`;
+}

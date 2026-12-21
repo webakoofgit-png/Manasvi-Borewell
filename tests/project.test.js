@@ -1,0 +1,107 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { access, readFile, mkdtemp, unlink, rmdir } from "node:fs/promises";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { createServer } from "node:http";
+import { once } from "node:events";
+import { estimate, message, validate } from "../src/enquiries.js";
+import { settings } from "../src/config.js";
+import pages from "../src/catalog.js";
+import { createApi } from "../api.js";
+
+const quote = {
+  kind: "quote",
+  person: " Test ",
+  place: "Site",
+  callback: "1234567890",
+  service: "Help me choose",
+};
+test("routes and galleries reference existing pages and assets", async () => {
+  for (const data of Object.values(pages)) {
+    assert.ok(data.title && data.description);
+    for (const group of ["links", "topics", "articles", "cards"]) {
+      for (const [slug] of data[group] || []) assert.ok(pages[slug], slug);
+    }
+  }
+  for (const [id, , service] of pages.index.cards)
+    assert.equal(pages[id].service, service);
+  for (const scene of pages.projects.scenes) {
+    assert.ok(pages[scene.service].service);
+    await access(join("public/assets", scene.photo));
+  }
+});
+test("public configuration validates numbers and origin", () => {
+  assert.throws(() => settings({ VITE_PHONE: "undefined" }));
+  assert.throws(() => settings({ VITE_SITE_URL: "https://example.org/sub" }));
+  assert.equal(
+    settings({ VITE_SITE_URL: "https://example.org/" }).site,
+    "https://example.org",
+  );
+  assert.equal(settings({ VITE_STATIC_ONLY: "true" }).storage, false);
+});
+test("calculator includes all charges and rejects inconsistent inputs", () => {
+  const inputs = { depth: 300, rate: 80, casing: 40, price: 200, other: 500 };
+  assert.match(estimate(inputs), /₹32,500.00/);
+  assert.match(estimate({ ...inputs, price: 0 }), /both/);
+  assert.match(estimate({ ...inputs, casing: 301 }), /length/);
+  assert.match(estimate({ ...inputs, rate: Infinity }), /Check/);
+});
+test("validation trims fields and rejects empty, invalid and oversized values", () => {
+  assert.equal(validate(quote, []).person, "Test");
+  for (const change of [
+    { person: "   " },
+    { kind: "unknown" },
+    { place: "a".repeat(101) },
+    { callback: "12" },
+    { service: "Invalid" },
+  ])
+    assert.equal(validate({ ...quote, ...change }, []), null);
+  assert.ok(message(validate(quote, [])).includes("Site: Site"));
+});
+test("API saves all three enquiry types and never returns private records", async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), "manasvi-test-"));
+  const file = join(dir, "enquiries.jsonl");
+  const server = createServer(createApi(dir));
+  t.after(async () => {
+    server.close();
+    await unlink(file).catch((err) => {
+      if (err.code !== "ENOENT") throw err;
+    });
+    await rmdir(dir);
+  });
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const url = "http://127.0.0.1:" + server.address().port;
+  const post = (data) =>
+    fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+  assert.equal((await fetch(url)).status, 405);
+  assert.equal((await post({ ...quote, person: " " })).status, 400);
+  assert.equal((await post({ ...quote, notes: "x".repeat(8200) })).status, 413);
+  for (const data of [
+    quote,
+    { kind: "coverage", town: "Test", region: "Area" },
+    { kind: "feedback", customer: "Test", place: "Site", review: "Good" },
+  ]) {
+    const res = await post({
+      ...data,
+      callback: quote.callback,
+      extra: "ignore",
+    });
+    assert.equal(res.status, 201);
+    assert.deepEqual(await res.json(), { saved: true });
+  }
+  const rows = (await readFile(file, "utf8"))
+    .trim()
+    .split("\n")
+    .map((line) => JSON.parse(line));
+  assert.deepEqual(
+    rows.map((row) => row.kind),
+    ["quote", "coverage", "feedback"],
+  );
+  assert.equal(rows[0].extra, undefined);
+});

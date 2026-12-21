@@ -1,0 +1,10 @@
+node_modules/
+output/
+.playwright-cli/
+rig.png
+dist/
+.render/
+.env*
+!.env.example
+*.jsonl
+*.log

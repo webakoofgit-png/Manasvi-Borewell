@@ -1,19 +1,63 @@
 import { useState } from "react";
 import pages from "./content.json" with { type: "json" };
 import { Enquiry } from "./Delivery";
-import { estimate, extras } from "./enquiries";
-export function QuoteForm({ service, personRef }) {
+import { estimate, extras, limits } from "./enquiries";
+export function ContactForm({ personRef }) {
+  const { person, email, place, message } = limits.contact;
   return (
-    <Enquiry kind="quote">
+    <Enquiry kind="contact">
       <label>
-        Your name
+        Name
         <input
           ref={personRef}
           name="person"
           autoComplete="name"
           required
-          maxLength={70}
+          maxLength={person}
         />
+      </label>
+      <label>
+        Email address
+        <input
+          type="email"
+          name="email"
+          autoComplete="email"
+          required
+          maxLength={email}
+        />
+      </label>
+      <label>
+        Phone number
+        <input
+          name="callback"
+          type="tel"
+          autoComplete="tel"
+          required
+          maxLength={25}
+        />
+      </label>
+      <label>
+        Location
+        <input
+          name="place"
+          placeholder="Village or city"
+          required
+          maxLength={place}
+        />
+      </label>
+      <label>
+        Message
+        <textarea name="message" rows={5} required maxLength={message} />
+      </label>
+    </Enquiry>
+  );
+}
+export function QuoteForm({ service }) {
+  return (
+    <Enquiry kind="quote">
+      <label>
+        Your name
+        <input name="person" autoComplete="name" required maxLength={70} />
       </label>
       <label>
         Site location
@@ -119,7 +163,9 @@ export function Calculator() {
       </details>
       <button className="btn">Calculate total</button>
       <output aria-live="polite">{result}</output>
-      <p>For planning only. Manasvi Borewell has not quoted these rates.</p>
+      <p>
+        For planning only. MANASVI INFRA ENGINEERING has not quoted these rates.
+      </p>
     </form>
   );
 }

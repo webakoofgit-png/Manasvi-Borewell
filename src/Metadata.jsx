@@ -6,13 +6,14 @@ export function Metadata({ id, data }) {
   const schema = {
     "@context": "https://schema.org",
     "@type": business.address ? "LocalBusiness" : "Organization",
-    name: "Manasvi Borewell",
+    name: "MANASVI INFRA ENGINEERING",
     url: site || undefined,
     telephone: phone ? "+" + phone : undefined,
     address: business.address || undefined,
     hasMap: business.mapsUrl || undefined,
     sameAs: business.profileUrl ? [business.profileUrl] : undefined,
-    areaServed: business.areas.map((a) => a.name),
+    areaServed: "Maharashtra, India",
+    email: business.email,
   };
   return (
     <>
@@ -22,12 +23,12 @@ export function Metadata({ id, data }) {
       <meta property="og:description" content={data.description} />
       <meta property="og:type" content="website" />
       <meta property="og:locale" content="en_IN" />
-      <meta property="og:site_name" content="Manasvi Borewell" />
+      <meta property="og:site_name" content="MANASVI INFRA ENGINEERING" />
       {site && (
         <>
           <link rel="canonical" href={url} />
           <meta property="og:url" content={url} />
-          <meta property="og:image" content={site + "/assets/banner.webp"} />
+          <meta property="og:image" content={site + "/assets/hdd.jpg"} />
         </>
       )}
       {id === "index" && (

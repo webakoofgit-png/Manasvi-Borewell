@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { phone, recipient, storage, track } from "./config";
-import { message, validate } from "./enquiries";
+import { message, validate, validEmail } from "./enquiries";
 import pages from "./content.json" with { type: "json" };
 const services = pages.index.cards.map((card) => card[2]);
 
@@ -13,8 +13,7 @@ export function Enquiry({ kind, children }) {
     if (busy) return;
     const form = e.currentTarget;
     const action =
-      e.nativeEvent.submitter?.value ||
-      (storage ? "save" : recipient ? "chat" : "copy");
+      e.nativeEvent.submitter?.value || (storage ? "save" : "chat");
     const fields = { kind };
     for (const [key, value] of new FormData(form)) fields[key] = value.trim();
     for (const input of form.querySelectorAll("[required]")) {
@@ -24,19 +23,26 @@ export function Enquiry({ kind, children }) {
         return;
       }
     }
-    const text = message(fields);
-    if (action === "copy") {
-      try {
-        await navigator.clipboard.writeText(text);
-        setStatus("Copied. Your message has not been sent.");
-      } catch {
-        setStatus(text);
-      }
+    const chat = action === "chat" && recipient;
+    const data = validate(fields, services);
+    if (!data && (kind === "contact" || !chat)) {
+      const badEmail = kind === "contact" && !validEmail(fields.email);
+      const input = badEmail ? form.elements.email : form.elements.callback;
+      input.setCustomValidity(
+        badEmail
+          ? "Enter a valid email address."
+          : "Enter a phone number with 8 to 15 digits.",
+      );
+      input.reportValidity();
+      input.setCustomValidity("");
       return;
     }
-    if (action === "chat" && recipient) {
+    if (chat) {
       window.open(
-        "https://wa.me/" + recipient + "?text=" + encodeURIComponent(text),
+        "https://wa.me/" +
+          recipient +
+          "?text=" +
+          encodeURIComponent(message(fields)),
         "_blank",
         "noopener,noreferrer",
       );
@@ -44,15 +50,6 @@ export function Enquiry({ kind, children }) {
       return;
     }
     if (!storage || sent) return;
-    const data = validate(fields, services);
-    if (!data) {
-      const input = form.elements.callback;
-      input.setCustomValidity("Enter a callback number with 8 to 15 digits.");
-      input.reportValidity();
-      // Copy and WhatsApp do not require a callback number.
-      input.setCustomValidity("");
-      return;
-    }
     setBusy(true);
     setStatus("Sending…");
     try {
@@ -66,14 +63,12 @@ export function Enquiry({ kind, children }) {
         throw Error();
       setSent(true);
       setStatus(
-        "Thank you. Manasvi Borewell has received your " +
+        "Thank you. MANASVI INFRA ENGINEERING has received your " +
           (kind === "feedback" ? "feedback." : "enquiry."),
       );
       track("enquiry_saved", kind);
     } catch {
-      setStatus(
-        "We could not confirm delivery. Please try again or copy your message.",
-      );
+      setStatus("We could not confirm delivery. Please try again.");
     } finally {
       setBusy(false);
     }
@@ -82,7 +77,13 @@ export function Enquiry({ kind, children }) {
     <form
       method="post"
       className={kind === "quote" ? "quote" : undefined}
-      id={kind === "quote" ? undefined : kind}
+      id={
+        kind === "contact"
+          ? "contact-form"
+          : kind === "quote"
+            ? undefined
+            : kind
+      }
       onInput={(e) => {
         e.target.setCustomValidity("");
         setStatus("");
@@ -94,19 +95,22 @@ export function Enquiry({ kind, children }) {
         {children}
         {storage && (
           <>
-            <label>
-              Callback number
-              <input
-                name="callback"
-                type="tel"
-                autoComplete="tel"
-                maxLength={25}
-                placeholder="For direct submissions"
-              />
-            </label>
+            {kind !== "contact" && (
+              <label>
+                Callback number
+                <input
+                  name="callback"
+                  type="tel"
+                  autoComplete="tel"
+                  maxLength={25}
+                  placeholder="For direct submissions"
+                />
+              </label>
+            )}
             <p>
-              To send directly, include your number. Manasvi Borewell will store
-              your details to handle this request.
+              {kind !== "contact" && "To send directly, include your number. "}
+              MANASVI INFRA ENGINEERING will store your details to handle this
+              request.
             </p>
             <button className="btn" type="submit" value="save" disabled={sent}>
               {sent
@@ -128,13 +132,10 @@ export function Enquiry({ kind, children }) {
         )}
         {!recipient && !storage && (
           <p>
-            Online delivery is unavailable. Copy your message to share it
-            directly.{phone && <a href={"tel:+" + phone}> Call +{phone}</a>}
+            Online delivery is unavailable.
+            {phone && <a href={"tel:+" + phone}> Call +{phone}</a>}
           </p>
         )}
-        <button type="submit" value="copy">
-          Copy {kind === "feedback" ? "feedback" : "enquiry"}
-        </button>
       </fieldset>
       <output aria-live="polite">{status}</output>
     </form>

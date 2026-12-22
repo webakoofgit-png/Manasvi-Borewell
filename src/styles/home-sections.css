@@ -1,0 +1,150 @@
+.home-block {
+  padding-block: clamp(44px, 5vw, 86px);
+}
+.home-block .tag {
+  justify-content: start;
+  letter-spacing: 0.11em;
+}
+.home-block h2 {
+  font-size: clamp(30px, 3vw, 46px);
+  letter-spacing: -0.035em;
+  margin: 14px 0 24px;
+  text-wrap: balance;
+}
+.site-choices {
+  display: flex;
+  gap: clamp(18px, 3vw, 52px);
+  border-bottom: 1px solid #dbe6df;
+}
+.site-choices button {
+  padding: 12px 0;
+  border-bottom: 3px solid transparent;
+}
+.site-choices button:hover,
+.site-choices button[aria-pressed="true"] {
+  color: var(--green);
+  border-color: currentColor;
+}
+.equipment-detail {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 50% 43%;
+  gap: 7%;
+}
+.equipment-detail {
+  margin-top: 32px;
+}
+.equipment-detail figure {
+  position: relative;
+  margin: 0;
+}
+.equipment-detail figure img {
+  height: clamp(275px, 25vw, 410px);
+  border-radius: 6px;
+}
+.equipment-detail figcaption {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  color: white;
+  padding: 3px 8px;
+  background: #101918bf;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.equipment-detail h3 {
+  font-size: clamp(23px, 2.1vw, 34px);
+  margin-bottom: 16px;
+}
+.equipment-detail p {
+  max-width: 48ch;
+}
+.industry-band {
+  background: var(--charcoal);
+  color: white;
+}
+.industry-heading,
+.industry-heading a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.industry-heading h2 {
+  margin: 0;
+}
+.industry-heading a {
+  color: var(--highlight);
+  font-size: 15px;
+}
+.industry-heading a:hover {
+  text-decoration: underline;
+}
+.sector-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2.6vw;
+  margin-top: 40px;
+}
+.sector-list svg {
+  color: var(--highlight);
+}
+.sector-list h3 {
+  font-size: 18px;
+  margin: 18px 0 10px;
+  letter-spacing: -0.01em;
+}
+.sector-list p {
+  color: #d0ded6;
+  font-size: 14px;
+}
+@media (max-width: 1000px) {
+  .sector-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+}
+@media (max-width: 760px) {
+  .equipment-detail {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .site-choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 18px;
+    border: 0;
+  }
+  .site-choices button {
+    font-size: 14px;
+    text-align: left;
+    border-color: #dbe6df;
+  }
+  .equipment-detail figure img {
+    height: clamp(190px, 56vw, 310px);
+  }
+  .equipment-detail .more {
+    margin-top: 12px;
+  }
+  .industry-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+  .sector-list {
+    grid-template-columns: 1fr;
+    margin-top: 26px;
+    gap: 22px;
+  }
+  .sector-list > div {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 4px 15px;
+  }
+  .sector-list svg {
+    grid-row: span 2;
+  }
+  .sector-list h3 {
+    margin: 0;
+    font-size: 16px;
+  }
+}

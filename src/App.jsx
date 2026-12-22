@@ -24,7 +24,7 @@ function Site({ id }) {
         <Page id={id} open={open} personRef={personRef} />
       </main>
 
-      <Footer open={open} onContact={onContact} />
+      <Footer open={open} />
       {!onContact && <QuoteDialog service={data.service} dialog={dialog} />}
     </>
   );
@@ -48,7 +48,7 @@ export function App() {
         path="*"
         element={
           <main className="wrap section">
-            <title>Page not found | Manasvi Borewell</title>
+            <title>Page not found | MANASVI INFRA ENGINEERING</title>
             <meta name="robots" content="noindex" />
             <h1>Page not found</h1>
             <Link to="/">Return home</Link>

@@ -12,7 +12,7 @@ for (const { name, slug, details } of business.areas) {
       "Each verified area needs a name, details and unique area- slug",
     );
   pages[slug] = {
-    title: "Borewell drilling in " + name + " | Manasvi Borewell",
+    title: "Borewell drilling in " + name + " | MANASVI INFRA ENGINEERING",
     description: details,
     label: "Service area",
     heading: "Borewell drilling in " + name,

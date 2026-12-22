@@ -1,25 +1,37 @@
+import {
+  ArrowUp,
+  Mail,
+  MapPin,
+  Phone,
+  MessageCircle,
+  UserRound,
+} from "lucide-react";
+import "./styles/footer.css";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { More, QuoteButton, path } from "./pages";
+import { QuoteButton, path } from "./pages";
 import { phone, recipient, track } from "./config";
 import { QuoteForm } from "./forms";
 import business from "./business.json" with { type: "json" };
 const primary = {
   index: "Home",
+  about: "About Us",
   services: "Services",
+  machinery: "Machinery",
   projects: "Projects",
-  pricing: "Pricing",
+  gallery: "Gallery",
 };
 const extra = {
-  about: "About us",
-  machinery: "Machinery & technology",
+  clients: "Clients",
+  profile: "Company Profile",
   locations: "Service locations",
-  process: "Our process",
-  testimonials: "Customer feedback",
+  process: "Borewell process",
+  pricing: "Borewell pricing",
   knowledge: "Knowledge centre",
   faq: "FAQs",
+  testimonials: "Customer feedback",
 };
-const contact = { contact: "Contact" };
+const contact = { contact: "Contact Us" };
 function Links({ group, active }) {
   return Object.entries(group).map(([key, name]) => (
     <Link
@@ -65,12 +77,14 @@ export function Header({ active, open }) {
       <div className="wrap bar">
         <Link className="brand" to="/">
           <img src="/assets/mark.webp" alt="" />
-          <img src="/assets/name.webp" alt="Manasvi Borewell" />
+          <img src="/assets/name.webp" alt="MANASVI INFRA ENGINEERING" />
         </Link>
         <nav id="links" ref={nav} className={expanded ? "open" : ""}>
           <Links group={primary} active={active} />
           <details className="extras" ref={extras}>
-            <summary>More</summary>
+            <summary>
+              More <i className="chevron-down" />
+            </summary>
             <div>
               <Links group={extra} active={active} />
             </div>
@@ -78,7 +92,9 @@ export function Header({ active, open }) {
           <Links group={contact} active={active} />
         </nav>
         <button className="btn top" onClick={open}>
-          Get a quote <i className="arrow-up-right" />
+          <span className="wide">Request a Quote</span>
+          <span className="short">Get a Quote</span>{" "}
+          <i className="arrow-up-right" />
         </button>
         <button
           ref={toggle}
@@ -95,39 +111,113 @@ export function Header({ active, open }) {
   );
 }
 
-export function Footer({ onContact, open }) {
+export function Footer({ open }) {
   return (
     <>
-      <footer id="contact">
+      <footer id="contact" className="site-footer">
         <div className="wrap">
-          {phone && (
-            <a
-              onClick={() => track("call_click", "phone")}
-              href={"tel:+" + phone}
-            >
-              +{phone}
-            </a>
-          )}
-          <div>
-            <div className="tag">Contact Manasvi Borewell</div>
-            <h2>{onContact ? "Have questions?" : "Planning a borewell?"}</h2>
+          <div className="footer-cta">
+            <h2>Let&rsquo;s discuss your project</h2>
+            <div className="footer-actions">
+              <a
+                href={"https://wa.me/" + recipient}
+                onClick={() => track("whatsapp_open", "footer")}
+              >
+                <MessageCircle size={20} />
+                WhatsApp Enquiry
+              </a>
+              <QuoteButton open={open} />
+            </div>
           </div>
-          {onContact ? (
-            <More link={["faq", "Read FAQs"]} />
-          ) : (
-            <QuoteButton open={open} />
-          )}
-          <a href="#home">Back to top ↑</a>
-        </div>
-        <div className="wrap business">
-          {business.address && <address>{business.address}</address>}
-          {business.mapsUrl && <a href={business.mapsUrl}>Get directions</a>}
-          {business.profileUrl && (
-            <a href={business.profileUrl}>Google Business Profile</a>
-          )}
-        </div>
-        <div className="wrap directory">
-          <Links group={{ ...primary, ...extra, ...contact }} />
+          <div className="footer-columns">
+            <div className="footer-company">
+              <Link to="/" className="footer-logo" aria-label="Manasvi home">
+                <img src="/assets/mark.webp" alt="" />
+                <img src="/assets/name.webp" alt="Manasvi Borewell" />
+              </Link>
+              <p>
+                Trenchless engineering, drilling and underground utility
+                installation across Maharashtra.
+              </p>
+              <Link to="/locations">
+                <MapPin size={17} />
+                Service locations
+              </Link>
+            </div>
+            <div className="footer-links">
+              <h3>Company</h3>
+              <Links
+                group={{
+                  about: primary.about,
+                  profile: extra.profile,
+                  machinery: primary.machinery,
+                  projects: primary.projects,
+                  clients: extra.clients,
+                  gallery: primary.gallery,
+                }}
+              />
+            </div>
+            <div className="footer-links">
+              <h3>Resources</h3>
+              <Links
+                group={{
+                  services: "All Services",
+                  process: "Drilling Process",
+                  pricing: "Borewell Pricing",
+                  knowledge: "Knowledge Centre",
+                  faq: "FAQs",
+                  testimonials: "Customer Feedback",
+                }}
+              />
+            </div>
+            <div className="footer-contact">
+              <h3>
+                <Link to="/contact">Contact Us</Link>
+              </h3>
+              <address>
+                <div>
+                  <UserRound />
+                  {business.person}
+                </div>
+                <div>
+                  <Phone />
+                  <div>
+                    {[phone, business.alternate].map((n) => (
+                      <a
+                        key={n}
+                        href={"tel:+" + n}
+                        onClick={() => track("call_click", "footer")}
+                      >
+                        +{n.slice(0, -10)} {n.slice(-10, -5)} {n.slice(-5)}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <Mail />
+                  <a href={"mailto:" + business.email}>{business.email}</a>
+                </div>
+                <div>
+                  <MapPin />
+                  <span>{business.address}</span>
+                </div>
+                {business.mapsUrl && (
+                  <a href={business.mapsUrl}>Get directions</a>
+                )}
+                {business.profileUrl && (
+                  <a href={business.profileUrl}>Google Business Profile</a>
+                )}
+              </address>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <span>
+              &copy; {new Date().getFullYear()} MANASVI INFRA ENGINEERING
+            </span>
+            <a href="#home">
+              Back to top <ArrowUp size={16} />
+            </a>
+          </div>
         </div>
       </footer>
       <div className="dock">
@@ -184,7 +274,7 @@ export function QuoteDialog({ dialog, service }) {
       >
         <i className="x" />
       </button>
-      <div className="tag">Manasvi Borewell</div>
+      <div className="tag">MANASVI INFRA ENGINEERING</div>
       <h2 id="title">Request a quotation</h2>
       <QuoteForm service={service} />
     </dialog>

@@ -1,6 +1,10 @@
+import { ProjectGuide, Industries } from "./HomeSections";
+import { useState } from "react";
+import { Contacts, LandmarkMap } from "./Contacts";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import pages from "./catalog.js";
-import { Calculator, QuoteForm, MessageForm } from "./forms";
+import { Calculator, ContactForm, MessageForm } from "./forms";
 
 export const path = (id) => (id === "index" ? "/" : "/" + id);
 import business from "./business.json" with { type: "json" };
@@ -15,7 +19,7 @@ export function More({ link }) {
 export function QuoteButton({ open }) {
   return (
     <button className="btn" onClick={open}>
-      Get a quotation <i className="arrow-right" />
+      Request a Quotation <i className="arrow-right" />
     </button>
   );
 }
@@ -42,115 +46,176 @@ function WellOptions() {
     </section>
   );
 }
+
+const disciplines = [
+  [
+    "Trenchless crossings",
+    [
+      "horizontal-directional-drilling",
+      "micro-tunnelling",
+      "pipe-jacking",
+      "auger-boring",
+    ],
+  ],
+  [
+    "Drilling",
+    [
+      "borewell-drilling",
+      "dth-drilling",
+      "earthing-bore-drilling",
+      "vertical-horizontal-drilling",
+    ],
+  ],
+  [
+    "Pipelines & water",
+    [
+      "underground-pipeline-installation",
+      "rainwater-harvesting",
+      "borewell-flushing",
+      "dewatering",
+    ],
+  ],
+];
 function Services({ home }) {
   return (
-    <section className="wrap section" id={home ? "services" : undefined}>
-      {home && (
-        <>
-          <div className="tag">Our services</div>
-          <h2>What does your site need?</h2>
-        </>
-      )}
-      <div className="grid">
-        {pages.index.cards.map(([slug, icon, name, desc]) => (
-          <article key={slug}>
-            <i className={icon} />
-            <h3>{name}</h3>
-            <p>{desc}</p>
-            <Link to={path(slug)}>
-              View service <i className="arrow-right" />
-            </Link>
-          </article>
+    <section className="wrap section service-index" id="services">
+      {home && <h2>Our services</h2>}
+      <div className="disciplines">
+        {disciplines.map(([title, ids]) => (
+          <section key={title}>
+            <h3>{title}</h3>
+            {ids.map((id) => (
+              <Link key={id} to={path(id)}>
+                <div>
+                  {pages[id].service}
+                  {!home && <p>{pages[id].intro}</p>}
+                </div>
+                <ArrowUpRight size={18} />
+              </Link>
+            ))}
+          </section>
         ))}
       </div>
-      <More
-        link={
-          home
-            ? ["services", "Explore all services"]
-            : ["process", "How drilling works"]
-        }
-      />
     </section>
   );
 }
-function Home({ open }) {
-  const data = pages.index;
+function Crossing() {
+  return (
+    <section className="wrap crossing">
+      <div>
+        <div className="tag">Horizontal directional drilling</div>
+        <h2>How we cross a road without cutting it open</h2>
+        <p>
+          We drill a pilot bore from one side of the road to the other, widen it
+          and pull the pipe through. The crew works at the entry and exit
+          points, leaving the road surface intact.
+        </p>
+        <More
+          link={["horizontal-directional-drilling", "Planning a crossing"]}
+        />
+      </div>
+      <figure>
+        <img
+          src="/assets/crossing.svg"
+          alt="Side view of a bore curving below a road between a drill rig and the exit point"
+        />
+        <figcaption>
+          Typical HDD road crossing &nbsp; / &nbsp; Not to scale
+        </figcaption>
+      </figure>
+    </section>
+  );
+}
+const slides = [
+  [
+    "hdd.jpg",
+    "Trenchless drilling",
+    "and underground",
+    "pipelines",
+    "Based in Panvel, we install utility lines and drill borewells across Maharashtra. Our team brings 16+ years of industry experience to the work.",
+  ],
+  [
+    "industry.webp",
+    "Drilling for",
+    "industrial sites",
+    "and factories",
+    "We drill through hard rock for water supply and prepare earthing bores to match your plant's electrical layout.",
+  ],
+  [
+    "farm.webp",
+    "Borewells for",
+    "farms and",
+    "housing societies",
+    "We drill new wells, flush existing bores and replace submersible pumps. We also build recharge pits and wells for rainwater harvesting.",
+  ],
+];
+function Home() {
+  const [slide, setSlide] = useState(0);
+  const [photo, first, second, last, copy] = slides[slide];
   return (
     <>
-      <section className="hero">
+      <section className="hero" aria-label="Engineering highlights">
+        <img
+          className="backdrop"
+          src={"/assets/" + photo}
+          alt=""
+          fetchPriority="high"
+        />
         <div className="wrap">
-          <div className="intro">
-            <div className="tag">Manasvi Borewell</div>
+          <div className="intro" aria-live="polite">
+            <div className="tag">MANASVI INFRA ENGINEERING</div>
             <h1>
-              Borewell Drilling
+              {first}
               <br />
-              <span>You Can Trust.</span>
+              {second}
+              <br />
+              <span>{last}</span>
             </h1>
-            <p>
-              From groundwater surveys to deep drilling for homes, farms and
-              businesses.
-            </p>
-            <div className="actions">
-              <QuoteButton open={open} />
-              <Link to="/services">
-                Explore services <i className="arrow-right" />
-              </Link>
-            </div>
+            <p>{copy}</p>
+          </div>
+          <div className="controls">
+            <button
+              aria-label="Previous slide"
+              onClick={() => setSlide((slide + 2) % 3)}
+            >
+              <ArrowLeft />
+            </button>
+            <button
+              aria-label="Next slide"
+              onClick={() => setSlide((slide + 1) % 3)}
+            >
+              <ArrowRight />
+            </button>
+            <small>Equipment illustration</small>
           </div>
         </div>
-        <div className="photo" />
       </section>
-      <div className="values">
-        <div className="wrap">
-          {data.values.map(([icon, name, desc]) => (
-            <div key={name}>
-              <i className={icon} />
-              <div>
-                <strong>{name}</strong>
-                {desc}
-              </div>
-            </div>
-          ))}
-        </div>
+      <Crossing />
+      <div className="wash">
+        <Services home />
       </div>
-      <Services home />
-      <WellOptions />
-      <section className="wash">
-        <div className="wrap section">
-          <div className="tag">Project gallery</div>
-          <h2>Drilling in different settings</h2>
-          <div className="gallery">
-            {pages.projects.scenes.map(
-              ({ photo, service, name, illustration }) => (
-                <Link key={photo} to={path(service)}>
-                  <img loading="lazy" src={"/assets/" + photo} alt="" />
-                  <span>
-                    {name}
-                    {illustration && " · Illustration"}
-                    <i className="arrow-up-right" />
-                  </span>
-                </Link>
-              ),
-            )}
-          </div>
-
-          <More link={["projects", "Explore the gallery"]} />
-        </div>
-      </section>
-      <section className="wrap section split">
+      <ProjectGuide />
+      <Industries />
+      <section className="wrap section split local-office">
         <div>
-          <div className="tag">{data.tag}</div>
-          <h2>{data.section}</h2>
+          <div className="tag">Palaspe, Panvel</div>
+          <h2>Discuss your site with Shrikant Pawar</h2>
           <p>
-            Check the drilling rate, casing and one-off charges for the survey,
-            transport and flushing. Use the calculator to see how they add up.
+            For a pipeline crossing, send the route drawing and pipe diameter.
+            For a borewell, a location pin and a photo of the approach road are
+            a good starting point.
           </p>
-          <More link={data.links[0]} />
+          <More link={["contact", "Request a quotation"]} />
         </div>
         <div className="topics">
-          {data.topics.map(([slug, name]) => (
-            <Link to={path(slug)} key={slug}>
-              {name}
+          {[
+            ["profile", "Company profile"],
+            ["machinery", "Machinery and site access"],
+            ["projects", "Project examples"],
+            ["gallery", "Photo & Video Gallery"],
+          ].map(([id, title]) => (
+            <Link key={id} to={path(id)}>
+              {title}
             </Link>
           ))}
         </div>
@@ -164,15 +229,15 @@ function Projects() {
       {pages.projects.scenes.map(
         ({ name, text, alt, service, photo, illustration }, i) => (
           <div className="scene" key={name}>
-            <img src={"/assets/" + photo} alt={alt} />
+            <img src={"/assets/" + photo} alt={alt} loading="lazy" />
             <div>
               <div className="tag">
-                Site 0{i + 1}
+                Example 0{i + 1}
                 {illustration && " · AI illustration"}
               </div>
               <h2>{name}</h2>
               <p>{text}</p>
-              <More link={[service, "View site checklist"]} />
+              <More link={[service, "Explore service"]} />
             </div>
           </div>
         ),
@@ -201,6 +266,21 @@ function Detail({ id, open, personRef }) {
       <div>
         <div className="tag">{data.tag}</div>
         <h2>{data.section}</h2>
+        {id === "contact" && (
+          <>
+            {" "}
+            <Contacts />
+            <LandmarkMap />
+          </>
+        )}
+        {id === "profile" && (
+          <>
+            <Contacts />
+            <button className="btn" onClick={() => window.print()}>
+              Print / Save as PDF
+            </button>
+          </>
+        )}
         {id === "locations" &&
           business.areas.map((area) => (
             <More key={area.slug} link={[area.slug, area.name]} />
@@ -237,6 +317,15 @@ function Detail({ id, open, personRef }) {
         )}
       </div>
       <div>
+        {id === "profile" && (
+          <div className="topics">
+            {pages.index.cards.map(([id, , name]) => (
+              <Link key={id} to={path(id)}>
+                {name}
+              </Link>
+            ))}
+          </div>
+        )}
         {data.steps && (
           <ol>
             {data.steps.map(([name, text]) => (
@@ -254,7 +343,7 @@ function Detail({ id, open, personRef }) {
           </details>
         ))}
         {id === "pricing" && <Calculator />}
-        {id === "contact" && <QuoteForm personRef={personRef} />}
+        {id === "contact" && <ContactForm personRef={personRef} />}
         {(id === "locations" || id === "testimonials") && (
           <MessageForm coverage={id === "locations"} />
         )}
@@ -283,6 +372,18 @@ export function Page(props) {
         </>
       ) : id === "projects" ? (
         <Projects />
+      ) : id === "gallery" ? (
+        <section className="wrap section gallery">
+          {pages.projects.scenes.map((s) => (
+            <a key={s.photo} href={"/assets/" + s.photo}>
+              <img src={"/assets/" + s.photo} alt={s.alt} loading="lazy" />
+              <span>
+                {s.name}
+                <i className="arrow-up-right" />
+              </span>
+            </a>
+          ))}
+        </section>
       ) : id === "knowledge" ? (
         <Articles />
       ) : (

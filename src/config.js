@@ -13,8 +13,8 @@ export function settings(env) {
     if (url && new URL(url).protocol !== "https:")
       throw Error("Business links must use HTTPS");
   return {
-    phone: number("VITE_PHONE"),
-    recipient: number("VITE_WHATSAPP"),
+    phone: number("VITE_PHONE") || business.phone,
+    recipient: number("VITE_WHATSAPP") || business.phone,
     site,
     storage: env.VITE_STATIC_ONLY !== "true",
   };

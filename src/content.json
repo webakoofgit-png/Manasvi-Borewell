@@ -1,6 +1,6 @@
 {
   "well-options": {
-    "title": "Borewell inspections, cleaning, recharge and tubewells | Manasvi Borewell",
+    "title": "Borewell inspections, cleaning, recharge and tubewells | MANASVI INFRA ENGINEERING",
     "description": "Prepare questions about camera scanning, cleaning, groundwater recharge and tubewell drilling before requesting a site assessment.",
     "label": "Well planning",
     "heading": "Which option fits your site?",
@@ -27,47 +27,55 @@
       ]
     ],
     "links": [
-      ["contact", "Ask about your site"],
-      ["well-records", "Gather your well records"]
+      [
+        "contact",
+        "Ask about your site"
+      ],
+      [
+        "well-records",
+        "Gather your well records"
+      ]
     ]
   },
   "about": {
-    "title": "Manasvi Borewell | Manasvi Borewell",
-    "description": "Borewell planning and drilling for homes, farms and commercial properties.",
     "label": "About us",
-    "heading": "Manasvi Borewell",
-    "intro": "Borewell planning and drilling for homes, farms and commercial properties.",
-    "tag": "Manasvi Borewell",
-    "section": "Where do you need water?",
-    "copy": "For a household, the challenge may be getting equipment through a narrow gate. For a farmer, it may be matching water supply to the growing season. We start with how you’ll use the water and what your site allows.",
+    "heading": "MANASVI INFRA ENGINEERING",
+    "intro": "Based in Panvel, MANASVI INFRA ENGINEERING brings 16+ years of industry experience to trenchless construction, drilling, underground utilities and water management across Maharashtra.",
+    "description": "Based in Panvel, MANASVI INFRA ENGINEERING brings 16+ years of industry experience to trenchless construction, drilling, underground utilities and water management across Maharashtra.",
+    "title": "About us | MANASVI INFRA ENGINEERING",
+    "tag": "Our approach",
+    "section": "Before the rig arrives",
+    "copy": "An entrance wide enough for a lorry may still be too tight for the turn into a drilling site. We check the approach, working space and overhead clearance alongside the ground report and drawings.",
     "steps": [
       [
-        "Start with the site",
-        "Share your location, access constraints and any nearby well records. These details help us discuss possible drilling points."
+        "Vision",
+        "To be a trusted partner for efficient, sustainable infrastructure and trenchless engineering across Maharashtra."
       ],
       [
-        "Make the costs clear",
-        "Ask for drilling rates by depth, casing costs and transport charges before agreeing to the work."
-      ],
-      [
-        "Understand the result",
-        "Depth alone cannot tell you how much water you have. Ask for a record of the final depth and the measured water flow."
+        "Mission",
+        "Deliver quality work on schedule through experienced crews, appropriate machinery and safe site practices."
       ]
     ],
     "links": [
-      ["services", "Find your service"],
-      ["process", "Our drilling process"]
+      [
+        "profile",
+        "Company Profile"
+      ],
+      [
+        "clients",
+        "Industries we serve"
+      ]
     ]
   },
   "agricultural": {
-    "title": "Agricultural drilling | Manasvi Borewell",
+    "title": "Agricultural drilling | MANASVI INFRA ENGINEERING",
     "description": "Plan irrigation around your crops, field layout and seasonal water needs.",
     "label": "Our services",
     "heading": "Agricultural drilling",
     "intro": "Plan irrigation around your crops, field layout and seasonal water needs.",
     "tag": "Site checklist",
     "section": "Plan your project",
-    "service": "Agricultural drilling",
+    "service": "Borewell Drilling",
     "steps": [
       [
         "Describe the growing season",
@@ -82,17 +90,22 @@
         "Mark the field boundaries, storage tank and existing irrigation lines. A yield test after drilling helps guide pump selection."
       ]
     ],
-    "links": [["services", "All services"]]
+    "links": [
+      [
+        "services",
+        "All services"
+      ]
+    ]
   },
   "commercial": {
-    "title": "Commercial drilling | Manasvi Borewell",
+    "title": "Commercial drilling | MANASVI INFRA ENGINEERING",
     "description": "Coordinate drilling with construction, deliveries and day-to-day operations.",
     "label": "Our services",
     "heading": "Commercial drilling",
     "intro": "Coordinate drilling with construction, deliveries and day-to-day operations.",
     "tag": "Site checklist",
     "section": "Plan your project",
-    "service": "Commercial drilling",
+    "service": "Borewell Drilling",
     "steps": [
       [
         "Define the water use",
@@ -111,15 +124,20 @@
         "For a factory or phased development, label each proposed point on the layout. Request separate depth and casing records for each borewell and clarify how the contractor charges for moving the rig between points."
       ]
     ],
-    "links": [["services", "All services"]]
+    "links": [
+      [
+        "services",
+        "All services"
+      ]
+    ]
   },
   "compare-quotes": {
-    "title": "How to compare borewell quotations | Manasvi Borewell",
+    "title": "How to compare borewell quotations | MANASVI INFRA ENGINEERING",
     "description": "Use the same planned depth and casing length for each estimate.",
     "label": "Knowledge centre",
     "heading": "How to compare borewell quotations",
     "intro": "Use the same planned depth and casing length for each estimate.",
-    "tag": "Manasvi Borewell",
+    "tag": "MANASVI INFRA ENGINEERING",
     "section": "In this guide",
     "copy": "Check how depth bands work · Compare casing on equal terms · Find the extras",
     "steps": [
@@ -137,30 +155,39 @@
       ]
     ],
     "links": [
-      ["borewell-casing", "Compare steel and PVC casing"],
-      ["pricing", "Calculate your estimate"]
+      [
+        "borewell-casing",
+        "Compare steel and PVC casing"
+      ],
+      [
+        "pricing",
+        "Calculate your estimate"
+      ]
     ]
   },
   "contact": {
-    "title": "Contact Manasvi Borewell | Request a quotation",
-    "description": "Prepare a borewell quotation request for your site.",
-    "label": "Contact us",
-    "heading": "Request a quotation",
-    "intro": "Tell us where you need water and what you plan to use it for.",
-    "tag": "Your enquiry",
-    "section": "Tell us about your site",
-    "copy": "Include gate width, nearby well depths or previous survey findings if you know them.",
-    "links": [["services", "Compare services"]]
+    "label": "Contact Us",
+    "heading": "Request a Quotation",
+    "intro": "Tell us about your project, site location and schedule. Our team serves all of Maharashtra.",
+    "description": "Tell us about your project, site location and schedule. Our team serves all of Maharashtra.",
+    "title": "Request a Quotation | MANASVI INFRA ENGINEERING",
+    "tag": "Head office",
+    "section": "Palaspe, Panvel"
   },
   "faq": {
-    "title": "Borewell FAQs | Manasvi Borewell",
+    "title": "Borewell FAQs | MANASVI INFRA ENGINEERING",
     "description": "Answers about drilling costs, depth, site access and groundwater.",
     "label": "FAQs",
     "heading": "Before you drill",
     "intro": "Common questions about site preparation, pricing and water availability.",
     "tag": "Borewell guide",
     "section": "Common questions",
-    "links": [["contact", "Ask about your site"]],
+    "links": [
+      [
+        "contact",
+        "Ask about your site"
+      ]
+    ],
     "faq": [
       [
         "How much does a borewell cost?",
@@ -205,14 +232,14 @@
     ]
   },
   "groundwater-survey": {
-    "title": "Groundwater survey | Manasvi Borewell",
+    "title": "Groundwater survey | MANASVI INFRA ENGINEERING",
     "description": "Compare possible drilling locations before bringing a rig to your site.",
     "label": "Our services",
     "heading": "Groundwater survey",
     "intro": "Compare possible drilling locations before bringing a rig to your site.",
     "tag": "Site checklist",
     "section": "Plan your project",
-    "service": "Groundwater survey",
+    "service": "Borewell Drilling",
     "steps": [
       [
         "Collect local records",
@@ -231,58 +258,93 @@
         "A survey cannot guarantee water or predict an exact drilling depth. Discuss the budget and when to reassess progress before drilling begins."
       ]
     ],
-    "links": [["services", "All services"]]
+    "links": [
+      [
+        "services",
+        "All services"
+      ]
+    ]
   },
   "index": {
-    "title": "Manasvi Borewell | Borewell Drilling & Groundwater Surveys",
-    "description": "Plan a borewell for your home, farm or commercial site. Explore drilling services and prepare a quotation request with Manasvi Borewell.",
-    "tag": "Planning your borewell",
-    "section": "Before you book a rig",
-    "links": [["knowledge", "Visit the knowledge centre"]],
-    "values": [
-      ["droplets", "Water", "is life"],
-      ["settings", "Technology", "is strength"],
-      ["shield-check", "Quality", "is trust"],
-      ["chart-no-axes-combined", "Growth", "is our goal"]
-    ],
-    "topics": [
-      ["locations", "Ask about your location"],
-      ["pricing", "Calculate drilling costs"],
-      ["compact-drilling", "Check access for a narrow plot"],
-      ["borewell-casing", "Compare casing materials"],
-      ["machinery", "Compare drilling equipment"],
-      ["about", "Meet Manasvi Borewell"],
-      ["testimonials", "Customer feedback"]
-    ],
+    "title": "MANASVI INFRA ENGINEERING | HDD & Trenchless Drilling in Maharashtra",
+    "description": "Panvel-based HDD contractor serving Maharashtra with 16+ years of industry experience in trenchless drilling, pipe jacking, borewells and water management.",
     "cards": [
       [
-        "residential",
-        "house",
-        "Residential drilling",
-        "For houses and apartments. Share your gate width and overhead clearance so we can plan rig access."
+        "horizontal-directional-drilling",
+        "Route",
+        "Horizontal Directional Drilling (HDD)",
+        "Install pipelines, ducts and cable conduits beneath roads and railway lines with minimal excavation."
       ],
       [
-        "agricultural",
-        "wheat",
-        "Agricultural drilling",
-        "For fields and orchards. Tell us about your crops, irrigation needs and access roads."
+        "micro-tunnelling",
+        "CircleDot",
+        "Micro Tunnelling & TBM",
+        "Use a guided tunnel boring machine to form underground passages for utility lines."
       ],
       [
-        "commercial",
-        "factory",
-        "Commercial drilling",
-        "For factories, offices and construction sites. Plan equipment access around ongoing work."
+        "pipe-jacking",
+        "Cylinder",
+        "Jack Pushing & Pipe Jacking",
+        "Push casing or utility pipes from a launch pit beneath roads and other obstructions."
       ],
       [
-        "groundwater-survey",
-        "scan-line",
-        "Groundwater survey",
-        "Compare possible drilling points using local geology and information from nearby wells."
+        "auger-boring",
+        "Drill",
+        "Auger Boring",
+        "Advance a casing while a rotating auger removes soil from the bore."
+      ],
+      [
+        "borewell-drilling",
+        "Waves",
+        "Borewell Drilling",
+        "Drill water borewells for industrial sites, farms, homes and housing societies."
+      ],
+      [
+        "dth-drilling",
+        "Mountain",
+        "DTH & Hard Rock Drilling",
+        "Break through hard rock with a down-the-hole hammer driven by compressed air."
+      ],
+      [
+        "earthing-bore-drilling",
+        "Zap",
+        "Earthing Bore Drilling",
+        "Drill bores for earthing electrodes to match the electrical design for your site."
+      ],
+      [
+        "rainwater-harvesting",
+        "CloudRain",
+        "Rainwater Harvesting",
+        "Direct rainwater into recharge pits, ring wells or recharge borewells according to the approved design."
+      ],
+      [
+        "underground-pipeline-installation",
+        "Network",
+        "Underground Pipeline Installation",
+        "Pull, join and install HDPE and other utility pipes along the planned underground route."
+      ],
+      [
+        "vertical-horizontal-drilling",
+        "Move",
+        "Vertical & Horizontal Drilling",
+        "Create vertical shafts and horizontal bores for industrial and utility installations."
+      ],
+      [
+        "borewell-flushing",
+        "Droplets",
+        "Borewell Flushing & Pump Installation",
+        "Flush sediment from existing borewells and install, remove or replace submersible pumps."
+      ],
+      [
+        "dewatering",
+        "Waves",
+        "Dewatering & Hydro Jetting",
+        "Remove water from excavations and clear drains and pipelines using high-pressure water jets."
       ]
     ]
   },
   "knowledge": {
-    "title": "Knowledge centre | Manasvi Borewell",
+    "title": "Knowledge centre | MANASVI INFRA ENGINEERING",
     "description": "Read practical guides to apartment borewells, compact rigs, casing materials, site access, quotations and drilling records.",
     "label": "Blog & guides",
     "heading": "Knowledge centre",
@@ -333,26 +395,43 @@
     ]
   },
   "locations": {
-    "title": "Do we cover your area? | Manasvi Borewell",
-    "description": "Share your village or town and district to ask about local availability.",
+    "title": "Service areas across Maharashtra | MANASVI INFRA ENGINEERING",
+    "description": "From Panvel and Raigad we serve Navi Mumbai, Mumbai, Thane, Pune, Nashik, Nagpur, Chhatrapati Sambhajinagar and the rest of Maharashtra.",
     "label": "Service locations",
-    "heading": "Do we cover your area?",
-    "intro": "Share your village or town and district to ask about local availability.",
-    "tag": "Manasvi Borewell",
+    "heading": "All Maharashtra",
+    "intro": "From Panvel and Raigad we serve Navi Mumbai, Mumbai, Thane, Pune, Nashik, Nagpur, Chhatrapati Sambhajinagar and the rest of Maharashtra.",
+    "tag": "MANASVI INFRA ENGINEERING",
     "section": "Check before you book",
     "copy": "Coverage depends on the route, equipment and schedule. Include a nearby landmark if your site is outside town. Ask about transport costs and available dates when you send your enquiry.",
-    "links": [["machinery", "Check equipment access"]]
+    "links": [
+      [
+        "machinery",
+        "Check equipment access"
+      ]
+    ]
   },
   "machinery": {
-    "title": "Machinery & technology | Manasvi Borewell",
+    "title": "Machinery & technology | MANASVI INFRA ENGINEERING",
     "description": "The entrance, available working space and ground conditions all influence equipment selection.",
     "label": "Equipment guide",
     "heading": "Machinery & technology",
     "intro": "The entrance, available working space and ground conditions all influence equipment selection.",
-    "tag": "Manasvi Borewell",
+    "tag": "Site access",
     "section": "Which rig fits your site?",
     "copy": "Send a photo looking in from the access road and another from the proposed drilling point. Include the gate width and any bends along the approach. Confirm availability and clearance before scheduling equipment.",
     "steps": [
+      [
+        "Horizontal directional drilling rigs",
+        "Steer a pilot bore along a planned alignment, enlarge the bore and pull the utility pipe through."
+      ],
+      [
+        "Tunnel boring and jacking systems",
+        "A cutting head excavates the route while hydraulic jacks advance the pipe from a shaft."
+      ],
+      [
+        "Auger boring machines",
+        "A rotating auger carries spoil back through the casing during installation."
+      ],
       [
         "Truck-mounted drilling rig",
         "A truck carries the mast, drill head and rods to the site. The crew needs turning room, a suitable working surface and clearance above the mast."
@@ -371,26 +450,38 @@
       ]
     ],
     "links": [
-      ["contact", "Discuss site access"],
-      ["compact-drilling", "Check access for a compact rig"]
+      [
+        "contact",
+        "Discuss site access"
+      ],
+      [
+        "compact-drilling",
+        "Check access for a compact rig"
+      ]
     ]
   },
   "pricing": {
-    "title": "Borewell cost calculator | Manasvi Borewell",
+    "title": "Borewell cost calculator | MANASVI INFRA ENGINEERING",
     "description": "Use the rates from your own quotation to estimate the total in rupees.",
     "label": "Drilling pricing",
     "heading": "Borewell cost calculator",
     "intro": "Use the rates from your own quotation to estimate the total in rupees.",
-    "tag": "Manasvi Borewell",
+    "tag": "MANASVI INFRA ENGINEERING",
     "section": "What goes into the price?",
     "copy": "Compare quotes for the same bore diameter and depth. If rates vary by depth, divide the total drilling cost by the planned footage to find the average rate. Check whether fuel and labour are included. Add only charges that the contractor lists separately.",
     "links": [
-      ["compare-quotes", "How to compare quotations"],
-      ["borewell-casing", "Understand casing costs"]
+      [
+        "compare-quotes",
+        "How to compare quotations"
+      ],
+      [
+        "borewell-casing",
+        "Understand casing costs"
+      ]
     ]
   },
   "process": {
-    "title": "Our drilling process | Manasvi Borewell",
+    "title": "Our drilling process | MANASVI INFRA ENGINEERING",
     "description": "See what happens before, during and after borewell drilling.",
     "label": "Our process",
     "heading": "From site to borewell",
@@ -419,21 +510,34 @@
         "After flushing, review the depth and measured water flow. Use the results to discuss pump selection and storage."
       ]
     ],
-    "links": [["faq", "Common questions"]]
+    "links": [
+      [
+        "faq",
+        "Common questions"
+      ]
+    ]
   },
   "projects": {
-    "title": "Projects & gallery | Manasvi Borewell",
-    "description": "Explore illustrated examples of home, farm and commercial drilling sites.",
-    "label": "Project gallery",
-    "heading": "Drilling site examples",
-    "intro": "See how the same job changes from a courtyard to an open field.",
+    "label": "Project portfolio",
+    "heading": "Infrastructure projects",
+    "intro": "These illustrated examples show how access, ground conditions and nearby utilities shape the work. Ask Shrikant Pawar for a reference for a similar site.",
+    "description": "These illustrated examples show how access, ground conditions and nearby utilities shape the work. Ask Shrikant Pawar for a reference for a similar site.",
+    "title": "Infrastructure projects | MANASVI INFRA ENGINEERING",
     "scenes": [
       {
-        "name": "Residential drilling",
-        "text": "A courtyard may have ample floor space but a narrow approach. Measure the tightest turn as well as the gate and check for low balconies.",
-        "alt": "Compact rig outside a house",
-        "service": "residential",
-        "photo": "home.webp",
+        "name": "Underground utility crossings",
+        "service": "horizontal-directional-drilling",
+        "photo": "hdd.jpg",
+        "illustration": true,
+        "alt": "Horizontal directional drilling rig on a hillside site",
+        "text": "For a road crossing, the route must allow room on both sides for the rig and pipe string. The alignment accounts for existing buried services."
+      },
+      {
+        "name": "Commercial drilling",
+        "text": "At an active warehouse, parked equipment and deliveries compete for space. Identify a separate route for the rig and a place to store drilling pipes.",
+        "alt": "Drilling pipes at an industrial site",
+        "service": "commercial",
+        "photo": "industry.webp",
         "illustration": true
       },
       {
@@ -445,24 +549,24 @@
         "illustration": true
       },
       {
-        "name": "Commercial drilling",
-        "text": "At an active warehouse, parked equipment and deliveries compete for space. Identify a separate route for the rig and a place to store drilling pipes.",
-        "alt": "Drilling pipes at an industrial site",
-        "service": "commercial",
-        "photo": "industry.webp",
+        "name": "Residential drilling",
+        "text": "A courtyard may have ample floor space but a narrow approach. Measure the tightest turn as well as the gate and check for low balconies.",
+        "alt": "Compact rig outside a house",
+        "service": "residential",
+        "photo": "home.webp",
         "illustration": true
       }
     ]
   },
   "residential": {
-    "title": "Residential drilling | Manasvi Borewell",
+    "title": "Residential drilling | MANASVI INFRA ENGINEERING",
     "description": "Plan a borewell for a house, apartment building or shared residential plot.",
     "label": "Our services",
     "heading": "Residential drilling",
     "intro": "Plan a borewell for a house, apartment building or shared residential plot.",
     "tag": "Site checklist",
     "section": "Plan your project",
-    "service": "Residential drilling",
+    "service": "Borewell Drilling",
     "steps": [
       [
         "Measure the entrance",
@@ -478,24 +582,30 @@
       ]
     ],
     "links": [
-      ["services", "All services"],
-      ["apartment-borewells", "Guide for apartment associations"]
+      [
+        "services",
+        "All services"
+      ],
+      [
+        "apartment-borewells",
+        "Guide for apartment associations"
+      ]
     ]
   },
   "services": {
-    "title": "Borewell services | Manasvi Borewell",
-    "description": "Explore drilling for homes, farms and businesses, or start with a groundwater survey.",
-    "label": "Our services",
-    "heading": "Borewell services",
-    "intro": "Choose your site type to see what to prepare before you request a quote."
+    "label": "MANASVI INFRA ENGINEERING",
+    "heading": "Engineering services",
+    "intro": "Choose a service to see what equipment access, drawings and site information we need for a quotation.",
+    "description": "Choose a service to see what equipment access, drawings and site information we need for a quotation.",
+    "title": "Engineering services | MANASVI INFRA ENGINEERING"
   },
   "site-access": {
-    "title": "What to photograph before drilling | Manasvi Borewell",
+    "title": "What to photograph before drilling | MANASVI INFRA ENGINEERING",
     "description": "Three views help a drilling crew understand access before visiting.",
     "label": "Knowledge centre",
     "heading": "What to photograph before drilling",
     "intro": "Three views help a drilling crew understand access before visiting.",
-    "tag": "Manasvi Borewell",
+    "tag": "MANASVI INFRA ENGINEERING",
     "section": "In this guide",
     "copy": "From the road · Through the gate · Across the drilling area",
     "steps": [
@@ -513,28 +623,39 @@
       ]
     ],
     "links": [
-      ["knowledge", "All articles"],
-      ["compact-drilling", "Assess a narrow site"]
+      [
+        "knowledge",
+        "All articles"
+      ],
+      [
+        "compact-drilling",
+        "Assess a narrow site"
+      ]
     ]
   },
   "testimonials": {
-    "title": "Customer feedback | Manasvi Borewell",
-    "description": "Have you worked with Manasvi Borewell? Tell us how your project went.",
+    "title": "Customer feedback | MANASVI INFRA ENGINEERING",
+    "description": "Have you worked with MANASVI INFRA ENGINEERING? Tell us how your project went.",
     "label": "Customer feedback",
     "heading": "Customer feedback",
-    "intro": "Have you worked with Manasvi Borewell? Tell us how your project went.",
-    "tag": "Manasvi Borewell",
+    "intro": "Have you worked with MANASVI INFRA ENGINEERING? Tell us how your project went.",
+    "tag": "MANASVI INFRA ENGINEERING",
     "section": "Share your experience",
     "copy": "Tell us about the quotation, site preparation or drilling work. Feedback stays private unless you agree to publication.",
-    "links": [["contact", "Ask about a project"]]
+    "links": [
+      [
+        "contact",
+        "Ask about a project"
+      ]
+    ]
   },
   "well-records": {
-    "title": "What to keep after drilling | Manasvi Borewell",
+    "title": "What to keep after drilling | MANASVI INFRA ENGINEERING",
     "description": "A simple site record can help with future pump selection and maintenance.",
     "label": "Knowledge centre",
     "heading": "What to keep after drilling",
     "intro": "A simple site record can help with future pump selection and maintenance.",
-    "tag": "Manasvi Borewell",
+    "tag": "MANASVI INFRA ENGINEERING",
     "section": "In this guide",
     "copy": "Mark the location · Record the construction · Save the test conditions",
     "steps": [
@@ -552,12 +673,18 @@
       ]
     ],
     "links": [
-      ["knowledge", "All articles"],
-      ["process", "See the drilling process"]
+      [
+        "knowledge",
+        "All articles"
+      ],
+      [
+        "process",
+        "See the drilling process"
+      ]
     ]
   },
   "apartment-borewells": {
-    "title": "Planning a borewell for an apartment complex | Manasvi Borewell",
+    "title": "Planning a borewell for an apartment complex | MANASVI INFRA ENGINEERING",
     "description": "Give the residents’ association a clear picture of water demand, access and costs before approving a quotation.",
     "label": "Knowledge centre",
     "heading": "Planning a borewell for an apartment complex",
@@ -584,12 +711,18 @@
       ]
     ],
     "links": [
-      ["knowledge", "All guides"],
-      ["residential", "Residential drilling checklist"]
+      [
+        "knowledge",
+        "All guides"
+      ],
+      [
+        "residential",
+        "Residential drilling checklist"
+      ]
     ]
   },
   "compact-drilling": {
-    "title": "Can a compact rig reach your site? | Manasvi Borewell",
+    "title": "Can a compact rig reach your site? | MANASVI INFRA ENGINEERING",
     "description": "A narrow gate is only one part of the route. Check the approach, the work area and space for support equipment.",
     "label": "Knowledge centre",
     "heading": "Can a compact rig reach your site?",
@@ -616,12 +749,18 @@
       ]
     ],
     "links": [
-      ["knowledge", "All guides"],
-      ["site-access", "Photos to prepare for a site visit"]
+      [
+        "knowledge",
+        "All guides"
+      ],
+      [
+        "site-access",
+        "Photos to prepare for a site visit"
+      ]
     ]
   },
   "borewell-casing": {
-    "title": "How to compare steel and PVC casing | Manasvi Borewell",
+    "title": "How to compare steel and PVC casing | MANASVI INFRA ENGINEERING",
     "description": "Check what each pipe is meant to support before comparing the price per foot.",
     "label": "Knowledge centre",
     "heading": "How to compare steel and PVC casing",
@@ -648,8 +787,439 @@
       ]
     ],
     "links": [
-      ["knowledge", "All guides"],
-      ["compare-quotes", "Compare complete quotations"]
+      [
+        "knowledge",
+        "All guides"
+      ],
+      [
+        "compare-quotes",
+        "Compare complete quotations"
+      ]
     ]
+  },
+  "horizontal-directional-drilling": {
+    "label": "Engineering services",
+    "heading": "Horizontal Directional Drilling (HDD)",
+    "intro": "Install pipelines, ducts and cable conduits beneath roads and railway lines with minimal excavation.",
+    "description": "Install pipelines, ducts and cable conduits beneath roads and railway lines with minimal excavation.",
+    "title": "Horizontal Directional Drilling (HDD) | MANASVI INFRA ENGINEERING",
+    "service": "Horizontal Directional Drilling (HDD)",
+    "tag": "Project planning",
+    "section": "What to include in your enquiry",
+    "copy": "Crossing length, entry and exit points, utility drawings and approval status.",
+    "steps": [
+      [
+        "The crossing profile",
+        "Existing pipes and cables can change the route. A section drawing helps us review the depth and the bends needed at each end."
+      ],
+      [
+        "Room for the pipe",
+        "The rig sits at one end of the crossing. At the other, we need space to lay out and join the pipe before pulling it through."
+      ]
+    ],
+    "links": [
+      [
+        "services",
+        "All services"
+      ],
+      [
+        "machinery",
+        "Explore machinery"
+      ]
+    ]
+  },
+  "micro-tunnelling": {
+    "label": "Engineering services",
+    "heading": "Micro Tunnelling & TBM",
+    "intro": "Use a guided tunnel boring machine to form underground passages for utility lines.",
+    "description": "Use a guided tunnel boring machine to form underground passages for utility lines.",
+    "title": "Micro Tunnelling & TBM | MANASVI INFRA ENGINEERING",
+    "service": "Micro Tunnelling & TBM",
+    "tag": "Project planning",
+    "section": "What to include in your enquiry",
+    "copy": "Pipe diameter, alignment, ground report and shaft locations.",
+    "steps": [
+      [
+        "Line and level",
+        "For a gravity sewer, the pipe has to follow the design gradient. Include the inlet and outlet levels with the route drawing."
+      ],
+      [
+        "Shaft locations",
+        "The launch shaft houses the jacking equipment. At the far end, the crew needs access to recover the tunnel boring machine."
+      ]
+    ],
+    "links": [
+      [
+        "services",
+        "All services"
+      ],
+      [
+        "machinery",
+        "Explore machinery"
+      ]
+    ]
+  },
+  "pipe-jacking": {
+    "label": "Engineering services",
+    "heading": "Jack Pushing & Pipe Jacking",
+    "intro": "Push casing or utility pipes from a launch pit beneath roads and other obstructions.",
+    "description": "Push casing or utility pipes from a launch pit beneath roads and other obstructions.",
+    "title": "Jack Pushing & Pipe Jacking | MANASVI INFRA ENGINEERING",
+    "service": "Jack Pushing & Pipe Jacking",
+    "tag": "Project planning",
+    "section": "What to include in your enquiry",
+    "copy": "Crossing profile, casing material and space for launch and reception pits.",
+    "steps": [
+      [
+        "Casing or carrier pipe",
+        "A casing protects a separate utility line. If the jacked pipe itself will carry water or sewage, send its joint and material specification."
+      ],
+      [
+        "Pit access",
+        "Mark the launch and receiving pits on the plan. Include any traffic restrictions that limit when pipe sections can arrive."
+      ]
+    ],
+    "links": [
+      [
+        "services",
+        "All services"
+      ],
+      [
+        "machinery",
+        "Explore machinery"
+      ]
+    ]
+  },
+  "auger-boring": {
+    "label": "Engineering services",
+    "heading": "Auger Boring",
+    "intro": "Advance a casing while a rotating auger removes soil from the bore.",
+    "description": "Advance a casing while a rotating auger removes soil from the bore.",
+    "title": "Auger Boring | MANASVI INFRA ENGINEERING",
+    "service": "Auger Boring",
+    "tag": "Project planning",
+    "section": "What to include in your enquiry",
+    "copy": "Casing diameter, crossing distance and soil information.",
+    "steps": [
+      [
+        "Straight alignment",
+        "Auger boring suits straight crossings. The launch pit must line up with the proposed casing route."
+      ],
+      [
+        "Ground conditions",
+        "Loose fill, boulders and groundwater affect the choice of equipment. Share any available bore logs along the alignment."
+      ]
+    ],
+    "links": [
+      [
+        "services",
+        "All services"
+      ],
+      [
+        "machinery",
+        "Explore machinery"
+      ]
+    ]
+  },
+  "borewell-drilling": {
+    "label": "Engineering services",
+    "heading": "Borewell Drilling",
+    "intro": "Drill water borewells for industrial sites, farms, homes and housing societies.",
+    "description": "Drill water borewells for industrial sites, farms, homes and housing societies.",
+    "title": "Borewell Drilling | MANASVI INFRA ENGINEERING",
+    "service": "Borewell Drilling",
+    "tag": "Project planning",
+    "section": "What to include in your enquiry",
+    "copy": "Water demand, access width and nearby borewell records.",
+    "steps": [
+      [
+        "Daily water use",
+        "A housing society and a farm draw water on different schedules. Tell us how much you use and where the water will be stored."
+      ],
+      [
+        "Rig access",
+        "A photo of the narrowest turn and the space above the drilling point helps us check whether a truck-mounted rig can enter."
+      ]
+    ],
+    "links": [
+      [
+        "services",
+        "All services"
+      ],
+      [
+        "machinery",
+        "Explore machinery"
+      ]
+    ]
+  },
+  "dth-drilling": {
+    "label": "Engineering services",
+    "heading": "DTH & Hard Rock Drilling",
+    "intro": "Break through hard rock with a down-the-hole hammer driven by compressed air.",
+    "description": "Break through hard rock with a down-the-hole hammer driven by compressed air.",
+    "title": "DTH & Hard Rock Drilling | MANASVI INFRA ENGINEERING",
+    "service": "DTH & Hard Rock Drilling",
+    "tag": "Project planning",
+    "section": "What to include in your enquiry",
+    "copy": "Rock conditions, proposed bore depth and diameter.",
+    "steps": [
+      [
+        "Rock profile",
+        "Drilling records from nearby wells can indicate where hard rock begins. Share the depth of the loose material above it if known."
+      ],
+      [
+        "Compressor access",
+        "The hammer runs on compressed air. We need space for the compressor and a route for the air line to the drill."
+      ]
+    ],
+    "links": [
+      [
+        "services",
+        "All services"
+      ],
+      [
+        "machinery",
+        "Explore machinery"
+      ]
+    ]
+  },
+  "earthing-bore-drilling": {
+    "label": "Engineering services",
+    "heading": "Earthing Bore Drilling",
+    "intro": "Drill bores for earthing electrodes to match the electrical design for your site.",
+    "description": "Drill bores for earthing electrodes to match the electrical design for your site.",
+    "title": "Earthing Bore Drilling | MANASVI INFRA ENGINEERING",
+    "service": "Earthing Bore Drilling",
+    "tag": "Project planning",
+    "section": "What to include in your enquiry",
+    "copy": "Electrode layout, number of bores and specified dimensions.",
+    "steps": [
+      [
+        "Electrical layout",
+        "Send the earthing drawing from the electrical contractor. Numbered bore positions help us match each hole to its electrode."
+      ],
+      [
+        "Work around plant equipment",
+        "Mark buried cables and foundations on the layout and tell us when the area is available for drilling."
+      ]
+    ],
+    "links": [
+      [
+        "services",
+        "All services"
+      ],
+      [
+        "machinery",
+        "Explore machinery"
+      ]
+    ]
+  },
+  "rainwater-harvesting": {
+    "label": "Engineering services",
+    "heading": "Rainwater Harvesting",
+    "intro": "Direct rainwater into recharge pits, ring wells or recharge borewells according to the approved design.",
+    "description": "Direct rainwater into recharge pits, ring wells or recharge borewells according to the approved design.",
+    "title": "Rainwater Harvesting | MANASVI INFRA ENGINEERING",
+    "service": "Rainwater Harvesting",
+    "tag": "Project planning",
+    "section": "What to include in your enquiry",
+    "copy": "Catchment area, drainage plan and available recharge space.",
+    "steps": [
+      [
+        "Where the rain collects",
+        "A roof drain and a paved yard collect different amounts of silt. Mark the downpipes and existing drains on the site plan."
+      ],
+      [
+        "Recharge arrangement",
+        "Share the approved design for a pit, ring well or recharge bore, including space for filtration and maintenance."
+      ]
+    ],
+    "links": [
+      [
+        "services",
+        "All services"
+      ],
+      [
+        "machinery",
+        "Explore machinery"
+      ]
+    ]
+  },
+  "underground-pipeline-installation": {
+    "label": "Engineering services",
+    "heading": "Underground Pipeline Installation",
+    "intro": "Pull, join and install HDPE and other utility pipes along the planned underground route.",
+    "description": "Pull, join and install HDPE and other utility pipes along the planned underground route.",
+    "title": "Underground Pipeline Installation | MANASVI INFRA ENGINEERING",
+    "service": "Underground Pipeline Installation",
+    "tag": "Project planning",
+    "section": "What to include in your enquiry",
+    "copy": "Route drawings, pipe specification, joints and connection points.",
+    "steps": [
+      [
+        "Pipe schedule",
+        "List each pipe run with its material, diameter and length. Mark changes in size and the points where the new line joins existing services."
+      ],
+      [
+        "Jointing and pulling",
+        "Long pipe strings need working space beside the route. Identify any stretches where traffic or buildings restrict access."
+      ]
+    ],
+    "links": [
+      [
+        "services",
+        "All services"
+      ],
+      [
+        "machinery",
+        "Explore machinery"
+      ]
+    ]
+  },
+  "vertical-horizontal-drilling": {
+    "label": "Engineering services",
+    "heading": "Vertical & Horizontal Drilling",
+    "intro": "Create vertical shafts and horizontal bores for industrial and utility installations.",
+    "description": "Create vertical shafts and horizontal bores for industrial and utility installations.",
+    "title": "Vertical & Horizontal Drilling | MANASVI INFRA ENGINEERING",
+    "service": "Vertical & Horizontal Drilling",
+    "tag": "Project planning",
+    "section": "What to include in your enquiry",
+    "copy": "Bore orientation, access constraints and ground profile.",
+    "steps": [
+      [
+        "Bore direction",
+        "Mark the start point and the required depth for a vertical bore. For a horizontal bore, also mark where the tool should emerge."
+      ],
+      [
+        "Working clearance",
+        "A vertical mast needs clear space overhead. Horizontal equipment needs room behind the entry point for rods and tooling."
+      ]
+    ],
+    "links": [
+      [
+        "services",
+        "All services"
+      ],
+      [
+        "machinery",
+        "Explore machinery"
+      ]
+    ]
+  },
+  "borewell-flushing": {
+    "label": "Engineering services",
+    "heading": "Borewell Flushing & Pump Installation",
+    "intro": "Flush sediment from existing borewells and install, remove or replace submersible pumps.",
+    "description": "Flush sediment from existing borewells and install, remove or replace submersible pumps.",
+    "title": "Borewell Flushing & Pump Installation | MANASVI INFRA ENGINEERING",
+    "service": "Borewell Flushing & Pump Installation",
+    "tag": "Project planning",
+    "section": "What to include in your enquiry",
+    "copy": "Well depth, existing pump details and changes in water flow.",
+    "steps": [
+      [
+        "A change in discharge",
+        "Tell us when the flow dropped, whether the water carries silt and how long the pump runs before the flow changes."
+      ],
+      [
+        "Existing pump",
+        "The pump model, setting depth and delivery pipe size help us plan removal and identify suitable replacement equipment."
+      ]
+    ],
+    "links": [
+      [
+        "services",
+        "All services"
+      ],
+      [
+        "machinery",
+        "Explore machinery"
+      ]
+    ]
+  },
+  "dewatering": {
+    "label": "Engineering services",
+    "heading": "Dewatering & Hydro Jetting",
+    "intro": "Remove water from excavations and clear drains and pipelines using high-pressure water jets.",
+    "description": "Remove water from excavations and clear drains and pipelines using high-pressure water jets.",
+    "title": "Dewatering & Hydro Jetting | MANASVI INFRA ENGINEERING",
+    "service": "Dewatering & Hydro Jetting",
+    "tag": "Project planning",
+    "section": "What to include in your enquiry",
+    "copy": "Excavation dimensions, discharge location or drain size and blockage details.",
+    "steps": [
+      [
+        "Water in an excavation",
+        "Estimate the size of the flooded area and how quickly it fills again. Mark the approved discharge point and the distance to it."
+      ],
+      [
+        "Blocked drain or pipeline",
+        "Share the pipe size and the nearest access chamber. Tell us whether the blockage affects one branch or the main line."
+      ]
+    ],
+    "links": [
+      [
+        "services",
+        "All services"
+      ],
+      [
+        "machinery",
+        "Explore machinery"
+      ]
+    ]
+  },
+  "profile": {
+    "label": "Company Profile",
+    "heading": "MANASVI INFRA ENGINEERING",
+    "intro": "Based in Panvel, MANASVI INFRA ENGINEERING brings 16+ years of industry experience to trenchless construction, drilling, underground utilities and water management across Maharashtra.",
+    "description": "Based in Panvel, MANASVI INFRA ENGINEERING brings 16+ years of industry experience to trenchless construction, drilling, underground utilities and water management across Maharashtra.",
+    "title": "Company profile | MANASVI INFRA ENGINEERING",
+    "tag": "Our expertise",
+    "section": "Advanced Trenchless Solutions with Precision & Reliability"
+  },
+  "clients": {
+    "label": "Clients",
+    "heading": "Industries we serve",
+    "intro": "We work with contractors, developers, public agencies and utility providers across Maharashtra.",
+    "description": "We work with contractors, developers, public agencies and utility providers across Maharashtra.",
+    "title": "Industries we serve | MANASVI INFRA ENGINEERING",
+    "tag": "Client sectors",
+    "section": "From industrial sites to housing societies",
+    "steps": [
+      [
+        "Infrastructure and EPC contractors",
+        "Trenchless crossings, open trenching and pipeline installation."
+      ],
+      [
+        "Industrial plants and MIDC facilities",
+        "Hard rock drilling, earthing bores and utility connections."
+      ],
+      [
+        "Municipal and public agencies",
+        "Water networks, drain cleaning and underground crossings."
+      ],
+      [
+        "Developers and housing societies",
+        "Borewells, pumps and rainwater recharge systems."
+      ],
+      [
+        "Energy and utility companies",
+        "Underground ducts and cable routes for power and renewable energy projects."
+      ]
+    ],
+    "links": [
+      [
+        "projects",
+        "Explore project types"
+      ]
+    ]
+  },
+  "gallery": {
+    "label": "Site imagery",
+    "heading": "Photo & Video Gallery",
+    "intro": "Equipment and site illustrations for reference. For photos or video of a particular type of work, contact our Panvel office.",
+    "description": "Equipment and site illustrations for reference. For photos or video of a particular type of work, contact our Panvel office.",
+    "title": "Photo & Video Gallery | MANASVI INFRA ENGINEERING"
   }
 }

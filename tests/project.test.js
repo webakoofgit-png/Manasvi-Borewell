@@ -17,6 +17,23 @@ const quote = {
   callback: "1234567890",
   service: "Help me choose",
 };
+const contact = {
+  kind: "contact",
+  person: "Test User",
+  email: "test@example.org",
+  callback: "9876543210",
+  place: "Panvel",
+  message: "Please call me.",
+};
+test("contact form validates and includes all five fields in WhatsApp", () => {
+  assert.deepEqual(validate(contact, []), contact);
+  for (const key of ["person", "email", "callback", "place", "message"]) {
+    assert.ok(message(contact).includes(contact[key]));
+    assert.equal(validate({ ...contact, [key]: " " }, []), null);
+  }
+  assert.equal(validate({ ...contact, email: "bad@" }, []), null);
+  assert.equal(validate({ ...contact, callback: "abc" }, []), null);
+});
 test("routes and galleries reference existing pages and assets", async () => {
   for (const data of Object.values(pages)) {
     assert.ok(data.title && data.description);
@@ -72,7 +89,7 @@ test("validation trims fields and rejects empty, invalid and oversized values", 
     assert.equal(validate({ ...quote, ...change }, []), null);
   assert.ok(message(validate(quote, [])).includes("Site: Site"));
 });
-test("API saves all three enquiry types and never returns private records", async (t) => {
+test("API saves all four enquiry types and never returns private records", async (t) => {
   const dir = await mkdtemp(join(tmpdir(), "manasvi-test-"));
   const file = join(dir, "enquiries.jsonl");
   const server = createServer(createApi(dir));
@@ -97,12 +114,13 @@ test("API saves all three enquiry types and never returns private records", asyn
   assert.equal((await post({ ...quote, notes: "x".repeat(8200) })).status, 413);
   for (const data of [
     quote,
+    contact,
     { kind: "coverage", town: "Test", region: "Area" },
     { kind: "feedback", customer: "Test", place: "Site", review: "Good" },
   ]) {
     const res = await post({
-      ...data,
       callback: quote.callback,
+      ...data,
       extra: "ignore",
     });
     assert.equal(res.status, 201);
@@ -114,7 +132,16 @@ test("API saves all three enquiry types and never returns private records", asyn
     .map((line) => JSON.parse(line));
   assert.deepEqual(
     rows.map((row) => row.kind),
-    ["quote", "coverage", "feedback"],
+    ["quote", "contact", "coverage", "feedback"],
   );
+  assert.deepEqual(rows[1], { createdAt: rows[1].createdAt, ...contact });
   assert.equal(rows[0].extra, undefined);
+});
+
+test("all twelve engineering services are distinct and available for quotes", () => {
+  const services = pages.index.cards.map((card) => card[2]);
+  assert.equal(new Set(services).size, 12);
+  for (const service of services)
+    assert.equal(validate({ ...quote, service }, services).service, service);
+  assert.ok(pages.index.title.startsWith("MANASVI INFRA ENGINEERING"));
 });

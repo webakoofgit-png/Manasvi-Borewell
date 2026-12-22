@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 258" fill="none" stroke="#31433a" stroke-width="2" stroke-linejoin="round">
+<title>Horizontal directional drilling beneath a road</title>
+<defs>
+<pattern id="soil" width="23" height="14" patternUnits="userSpaceOnUse" stroke="#9fb4a7" stroke-width="1"><path d="M1 2h4m10 7h3"/></pattern>
+<pattern id="base" width="8" height="8" patternUnits="userSpaceOnUse" stroke="#9fb4a7" stroke-width="1"><path d="M0 8l8-8"/></pattern>
+<g id="wheel"><circle r="10" fill="#263b32"/><circle r="5" fill="white"/></g>
+<g id="tree" stroke-width="1.6"><path d="M0 0v-30m0 17 9-9m-9 3-7-6"/><path d="M-4-10c-19-3-13-21-8-24 0-22 25-21 24 1 11 9 4 23-9 23"/></g>
+</defs>
+<path fill="#eff6f1" stroke="none" d="M0 114H660V245H0z"/>
+<path fill="url(#soil)" stroke="none" d="M0 114H660V245H0z"/>
+<path d="M0 114h660M0 245h660" stroke-width="1"/>
+<path fill="url(#base)" d="M223 114h214v15H223z"/>
+<path d="M220 111h220" stroke-width="6"/>
+<use href="#tree" x="465" y="114"/><use href="#tree" transform="translate(490 114) scale(.7)"/>
+<g fill="white"><path d="M273 92V57h73v35zm77 0V65h21l14 15v12z"/><path fill="#d7ebe0" d="M358 70h11l9 10h-20z"/><path fill="#31433a" d="M270 92h118v6H270z"/><use href="#wheel" x="287" y="98"/><use href="#wheel" x="311" y="98"/><use href="#wheel" x="371" y="98"/></g>
+<g fill="white"><rect x="32" y="98" width="94" height="15" rx="7.5" fill="url(#base)"/><path d="M27 98V72h51V52h24l10 23v17h20v6z"/><path fill="#d7ebe0" d="M83 57h15l7 17H83z"/><path d="M33 78h25m-25 5h25m-25 5h25M44 72V59h-5"/><path fill="#087c43" d="m52 39 116 62-4 8L48 47z"/><path d="m60 39 45 24 3-6-45-24zM89 88l31-13M74 59l-5 14"/></g>
+<path d="m165 105 16 9" stroke-width="4"/>
+<path d="M181 114C290 222 434 222 574 114" stroke="white" stroke-width="15"/>
+<path d="M181 114C290 222 434 222 574 114" stroke="#087c43" stroke-width="8"/>
+<path d="M181 114V54h-21M574 114V54h20M369 196v17" stroke-width="1"/>
+<g fill="#087c43" stroke="white"><circle cx="181" cy="114" r="6"/><circle cx="574" cy="114" r="6"/></g>
+<g fill="#263b32" stroke="none" font-family="Arial,sans-serif" font-size="19" font-weight="bold" text-anchor="middle"><text x="180" y="41">Entry</text><text x="330" y="41">Road</text><text x="574" y="41">Exit</text><text x="369" y="233">Bore path</text></g></svg>

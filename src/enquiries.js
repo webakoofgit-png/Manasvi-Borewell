@@ -1,8 +1,11 @@
 export const limits = {
+  contact: { person: 70, email: 254, place: 100, message: 1000 },
   quote: { person: 70, place: 100, service: 100, notes: 450 },
   coverage: { town: 80, region: 100, landmark: 300 },
   feedback: { customer: 80, place: 100, review: 800 },
 };
+export const validEmail = (value) =>
+  /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(value);
 export function validate(input, services) {
   if (typeof input?.kind !== "string" || !Object.hasOwn(limits, input.kind))
     return null;
@@ -31,15 +34,25 @@ export function validate(input, services) {
     !["Help me choose", ...services].includes(record.service)
   )
     return null;
+  if (kind === "contact" && !validEmail(record.email)) return null;
   return record;
 }
 export function message(d) {
+  if (d.kind === "contact")
+    return [
+      "Hello MANASVI INFRA ENGINEERING,",
+      "Name: " + d.person,
+      "Email: " + d.email,
+      "Phone: " + d.callback,
+      "Location: " + d.place,
+      "Message: " + d.message,
+    ].join("\n");
   if (d.kind === "coverage")
-    return `Does Manasvi Borewell serve ${d.town}, ${d.region}? Please confirm availability and transport charges. ${d.landmark}`.trim();
+    return `Does MANASVI INFRA ENGINEERING serve ${d.town}, ${d.region}? Please confirm availability and transport charges. ${d.landmark}`.trim();
   if (d.kind === "feedback")
-    return `Feedback for Manasvi Borewell from ${d.customer} regarding ${d.place}: ${d.review}`;
+    return `Feedback for MANASVI INFRA ENGINEERING from ${d.customer} regarding ${d.place}: ${d.review}`;
   return [
-    "Hello Manasvi Borewell, I would like a quotation.",
+    "Hello MANASVI INFRA ENGINEERING, I would like a quotation.",
     "Name: " + d.person,
     "Site: " + d.place,
     "Service: " + d.service,

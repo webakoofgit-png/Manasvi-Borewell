@@ -13,6 +13,8 @@ for (const file of await readdir(dir))
 for (const asset of await readdir(join(dir, "assets")))
   files.set("/assets/" + asset, "assets/" + asset);
 const types = {
+  ".jpg": "image/jpeg",
+  ".svg": "image/svg+xml",
   ".webp": "image/webp",
   ".woff2": "font/woff2",
   ".js": "text/javascript",

@@ -19,9 +19,10 @@ export function settings(env) {
     storage: env.VITE_STATIC_ONLY !== "true",
   };
 }
-export const { phone, recipient, site, storage } = settings(
-  import.meta.env || {},
-);
+export const { phone, recipient, site, storage } = settings({
+  ...import.meta.env,
+  VITE_SITE_URL: import.meta.env?.VITE_SITE_URL,
+});
 export function track(event, kind) {
   window.dataLayer ??= [];
   window.dataLayer.push({ event, kind });

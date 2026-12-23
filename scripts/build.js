@@ -40,7 +40,7 @@ if (site) {
       "</urlset>",
   );
 } else
-  console.warn("Set VITE_SITE_URL to generate sitemap and canonical URLs.");
+  console.warn("Set VITE_SITE_URL for the sitemap, absolute canonical URLs and social previews.");
 await writeFile("dist/robots.txt", robots);
 await writeFile(
   "dist/_redirects",

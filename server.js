@@ -1,7 +1,10 @@
 import { createServer } from "node:http";
+import { createReadStream, statSync } from "node:fs";
 import { readFile, readdir } from "node:fs/promises";
 import { resolve, extname, join } from "node:path";
 import { createApi } from "./api.js";
+import { createNotifier } from "./notifications.js";
+import { gzipSync } from "node:zlib";
 import pages from "./src/catalog.js";
 const dir = resolve("dist");
 const files = new Map([
@@ -32,7 +35,47 @@ for (const id of Object.keys(pages)) {
   }
   redirects.set("/" + id + ".html", path);
 }
-const api = createApi();
+const notify = createNotifier(process.env);
+if (!notify)
+  console.warn(
+    "Email alerts are off. Monitor saved leads with npm run enquiries.",
+  );
+const api = createApi(undefined, notify);
+const videoSizes = new Map();
+const compressed = new Map();
+for (const file of new Set([...files.values(), "404.html"])) {
+  if (file.endsWith(".mp4"))
+    videoSizes.set(file, statSync(join(dir, file)).size);
+  if (/\.(html|css|js|svg|xml)$/.test(file))
+    compressed.set(file, gzipSync(await readFile(join(dir, file))));
+}
+function streamVideo(req, res, file) {
+  const size = videoSizes.get(file);
+  let start = 0,
+    end = size - 1;
+  const range = req.headers.range?.match(/^bytes=(\d*)-(\d*)$/i);
+  res.setHeader("Accept-Ranges", "bytes");
+  res.setHeader("Content-Type", "video/mp4");
+  res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+  if (range) {
+    if (!range[1]) start = Math.max(0, size - Number(range[2]));
+    else {
+      start = Number(range[1]);
+      if (range[2]) end = Math.min(end, Number(range[2]));
+    }
+    if (start > end) {
+      res.writeHead(416, { "Content-Range": "bytes */" + size });
+      return res.end();
+    }
+    res.setHeader("Content-Range", "bytes " + start + "-" + end + "/" + size);
+  }
+  res.writeHead(range ? 206 : 200, { "Content-Length": end - start + 1 });
+  if (req.method === "HEAD") return res.end();
+  const stream = createReadStream(join(dir, file), { start, end });
+  res.on("close", () => stream.destroy());
+  stream.on("error", () => res.destroy());
+  stream.pipe(res);
+}
 createServer(async (req, res) => {
   const [path, query] = req.url.split(/\?(.*)/s);
   res.setHeader("X-Content-Type-Options", "nosniff");
@@ -49,8 +92,21 @@ createServer(async (req, res) => {
     return res.end();
   }
   const file = files.get(path);
+  if (videoSizes.has(file)) return streamVideo(req, res, file);
   try {
-    const bytes = await readFile(join(dir, file || "404.html"));
+    const name = file || "404.html";
+    const gzip =
+      compressed.has(name) &&
+      req.headers["accept-encoding"]
+        ?.split(",")
+        .some((value) =>
+          /^gzip(?:\s*;\s*q=(?:1(?:\.0*)?|0\.\d*[1-9]\d*))?$/i.test(
+            value.trim(),
+          ),
+        );
+    if (compressed.has(name)) res.setHeader("Vary", "Accept-Encoding");
+    if (gzip) res.setHeader("Content-Encoding", "gzip");
+    const bytes = gzip ? compressed.get(name) : await readFile(join(dir, name));
     res.writeHead(file ? 200 : 404, {
       "Content-Type": types[extname(file || "404.html")],
       "Cache-Control": file?.startsWith("assets/")

@@ -1,6 +1,7 @@
 import { ProjectGuide, Industries } from "./HomeSections";
+import { ProjectVideos } from "./ProjectVideos";
 import { useState } from "react";
-import { Contacts, LandmarkMap } from "./Contacts";
+import { Contacts, OfficeDirections } from "./Contacts";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import pages from "./catalog.js";
@@ -50,30 +51,23 @@ function WellOptions() {
 const disciplines = [
   [
     "Trenchless crossings",
-    [
-      "horizontal-directional-drilling",
-      "micro-tunnelling",
-      "pipe-jacking",
-      "auger-boring",
-    ],
+    ["horizontal-directional-drilling", "micro-tunnelling", "auger-boring"],
   ],
   [
-    "Drilling",
+    "Borewell & drilling",
+    ["borewell-drilling", "dth-drilling", "earthing-bore-drilling"],
+  ],
+  [
+    "Underground utilities",
     [
-      "borewell-drilling",
-      "dth-drilling",
-      "earthing-bore-drilling",
+      "underground-pipeline-installation",
+      "pipe-jacking",
       "vertical-horizontal-drilling",
     ],
   ],
   [
-    "Pipelines & water",
-    [
-      "underground-pipeline-installation",
-      "rainwater-harvesting",
-      "borewell-flushing",
-      "dewatering",
-    ],
+    "Water management",
+    ["rainwater-harvesting", "borewell-flushing", "dewatering"],
   ],
 ];
 function Services({ home }) {
@@ -128,11 +122,11 @@ function Crossing() {
 }
 const slides = [
   [
-    "hdd.jpg",
+    "hdd-1920.webp",
     "Trenchless drilling",
     "and underground",
     "pipelines",
-    "Based in Panvel, we install utility lines and drill borewells across Maharashtra. Our team brings 16+ years of industry experience to the work.",
+    "Based in Panvel, we install utility lines and drill borewells across Maharashtra. We work with contractors, factories, farms and housing societies.",
   ],
   [
     "industry.webp",
@@ -149,18 +143,23 @@ const slides = [
     "We drill new wells, flush existing bores and replace submersible pumps. We also build recharge pits and wells for rainwater harvesting.",
   ],
 ];
-function Home() {
+function Home({ open }) {
   const [slide, setSlide] = useState(0);
   const [photo, first, second, last, copy] = slides[slide];
   return (
     <>
       <section className="hero" aria-label="Engineering highlights">
-        <img
-          className="backdrop"
-          src={"/assets/" + photo}
-          alt=""
-          fetchPriority="high"
-        />
+        <picture>
+          {slide === 0 && (
+            <source media="(max-width: 700px)" srcSet="/assets/hdd-960.webp" />
+          )}
+          <img
+            className="backdrop"
+            src={"/assets/" + photo}
+            alt=""
+            fetchPriority="high"
+          />
+        </picture>
         <div className="wrap">
           <div className="intro" aria-live="polite">
             <div className="tag">MANASVI INFRA ENGINEERING</div>
@@ -172,6 +171,7 @@ function Home() {
               <span>{last}</span>
             </h1>
             <p>{copy}</p>
+            <QuoteButton open={open} />
           </div>
           <div className="controls">
             <button
@@ -190,12 +190,37 @@ function Home() {
           </div>
         </div>
       </section>
+      <div className="facts">
+        <div className="wrap">
+          <span>
+            <strong>16+ years</strong> of industry experience
+          </span>
+          <Link to="/services">
+            <strong>{pages.index.cards.length} services</strong> across
+            Maharashtra
+          </Link>
+          <Link to="/contact">
+            <strong>Panvel</strong> head office
+          </Link>
+        </div>
+      </div>
       <Crossing />
       <div className="wash">
         <Services home />
       </div>
       <ProjectGuide />
       <Industries />
+      {business.reviews.length > 0 && (
+        <section className="wrap section">
+          <h2>Customer feedback</h2>
+          {business.reviews.slice(0, 3).map(({ author, text }) => (
+            <blockquote key={author + text}>
+              {text} <cite>{author}</cite>
+            </blockquote>
+          ))}
+          <More link={["testimonials", "More feedback"]} />
+        </section>
+      )}
       <section className="wrap section split local-office">
         <div>
           <div className="tag">Palaspe, Panvel</div>
@@ -212,7 +237,7 @@ function Home() {
             ["profile", "Company profile"],
             ["machinery", "Machinery and site access"],
             ["projects", "Project examples"],
-            ["gallery", "Photo & Video Gallery"],
+            ["gallery", "Watch project videos"],
           ].map(([id, title]) => (
             <Link key={id} to={path(id)}>
               {title}
@@ -226,6 +251,7 @@ function Home() {
 function Projects() {
   return (
     <section className="wrap section">
+      <More link={["gallery", "Watch project videos"]} />
       {pages.projects.scenes.map(
         ({ name, text, alt, service, photo, illustration }, i) => (
           <div className="scene" key={name}>
@@ -270,7 +296,7 @@ function Detail({ id, open, personRef }) {
           <>
             {" "}
             <Contacts />
-            <LandmarkMap />
+            <OfficeDirections />
           </>
         )}
         {id === "profile" && (
@@ -358,13 +384,15 @@ export function Page(props) {
   if (id === "index") return <Home open={props.open} />;
   return (
     <>
-      <section className="inside">
-        <div className="wrap">
-          <div className="tag">{data.label}</div>
-          <h1>{data.heading}</h1>
-          <p>{data.intro}</p>
-        </div>
-      </section>
+      {id !== "gallery" && (
+        <section className="inside">
+          <div className="wrap">
+            <div className="tag">{data.label}</div>
+            <h1>{data.heading}</h1>
+            <p>{data.intro}</p>
+          </div>
+        </section>
+      )}
       {id === "services" ? (
         <>
           <Services />
@@ -373,17 +401,23 @@ export function Page(props) {
       ) : id === "projects" ? (
         <Projects />
       ) : id === "gallery" ? (
-        <section className="wrap section gallery">
-          {pages.projects.scenes.map((s) => (
-            <a key={s.photo} href={"/assets/" + s.photo}>
-              <img src={"/assets/" + s.photo} alt={s.alt} loading="lazy" />
-              <span>
-                {s.name}
-                <i className="arrow-up-right" />
-              </span>
-            </a>
-          ))}
-        </section>
+        <>
+          <ProjectVideos />
+          <section className="wrap section">
+            <h2>Project illustrations</h2>
+            <div className="gallery">
+              {pages.projects.scenes.map((s) => (
+                <a key={s.photo} href={"/assets/" + s.photo}>
+                  <img src={"/assets/" + s.photo} alt={s.alt} loading="lazy" />
+                  <span>
+                    {s.name}
+                    <i className="arrow-up-right" />
+                  </span>
+                </a>
+              ))}
+            </div>
+          </section>
+        </>
       ) : id === "knowledge" ? (
         <Articles />
       ) : (

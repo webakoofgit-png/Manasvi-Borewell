@@ -24,9 +24,9 @@ export function Metadata({ id, data }) {
       <meta property="og:type" content="website" />
       <meta property="og:locale" content="en_IN" />
       <meta property="og:site_name" content="MANASVI INFRA ENGINEERING" />
+      <link rel="canonical" href={url} />
       {site && (
         <>
-          <link rel="canonical" href={url} />
           <meta property="og:url" content={url} />
           <meta property="og:image" content={site + "/assets/hdd.jpg"} />
         </>

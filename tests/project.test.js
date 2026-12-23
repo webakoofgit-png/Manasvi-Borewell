@@ -9,6 +9,8 @@ import { estimate, message, validate } from "../src/enquiries.js";
 import { settings } from "../src/config.js";
 import pages from "../src/catalog.js";
 import { createApi } from "../api.js";
+import { createNotifier } from "../notifications.js";
+import { createTransport } from "nodemailer";
 
 const quote = {
   kind: "quote",
@@ -84,6 +86,9 @@ test("validation trims fields and rejects empty, invalid and oversized values", 
     { kind: "unknown" },
     { place: "a".repeat(101) },
     { callback: "12" },
+    { callback: "0000000000" },
+    { callback: "+91 00000 00000" },
+    { callback: "111-111-1111" },
     { service: "Invalid" },
   ])
     assert.equal(validate({ ...quote, ...change }, []), null);
@@ -92,7 +97,8 @@ test("validation trims fields and rejects empty, invalid and oversized values", 
 test("API saves all four enquiry types and never returns private records", async (t) => {
   const dir = await mkdtemp(join(tmpdir(), "manasvi-test-"));
   const file = join(dir, "enquiries.jsonl");
-  const server = createServer(createApi(dir));
+  const alerts = [];
+  const server = createServer(createApi(dir, (record) => alerts.push(record)));
   t.after(async () => {
     server.close();
     await unlink(file).catch((err) => {
@@ -136,6 +142,32 @@ test("API saves all four enquiry types and never returns private records", async
   );
   assert.deepEqual(rows[1], { createdAt: rows[1].createdAt, ...contact });
   assert.equal(rows[0].extra, undefined);
+  assert.deepEqual(alerts, rows);
+});
+
+test("email alerts use configured recipients without contacting a mail server", async () => {
+  assert.equal(createNotifier({}), null);
+  assert.throws(() => createNotifier({ SMTP_HOST: "mail.example.org" }));
+  const notify = createNotifier(
+    {
+      SMTP_HOST: "mail.example.org",
+      SMTP_USER: "mailer@example.org",
+      SMTP_PASS: "test",
+      LEAD_EMAIL: "sales@example.org",
+    },
+    () => createTransport({ jsonTransport: true }),
+  );
+  const { message: raw } = await notify(contact);
+  const mail = JSON.parse(raw);
+  assert.equal(mail.to[0].address, "sales@example.org");
+  assert.ok(mail.text.includes(contact.callback));
+  assert.ok(mail.text.includes(contact.message));
+});
+
+test("all pages have distinct descriptions and titles", () => {
+  const all = Object.values(pages);
+  for (const key of ["title", "description"])
+    assert.equal(new Set(all.map((page) => page[key])).size, all.length);
 });
 
 test("all twelve engineering services are distinct and available for quotes", () => {

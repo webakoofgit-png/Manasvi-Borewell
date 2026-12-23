@@ -7,7 +7,7 @@ const services = pages.index.cards.map((card) => card[2]);
 export const defaultDir = resolve(
   process.env.LEAD_DIR || join(homedir(), ".manasvi-borewell"),
 );
-export function createApi(dir = defaultDir) {
+export function createApi(dir = defaultDir, notify = null) {
   const attempts = new Map();
   return async function api(req, res) {
     const reply = (status) => {
@@ -40,16 +40,27 @@ export function createApi(dir = defaultDir) {
       return reply(400);
     }
     if (!data) return reply(400);
+    const record = { createdAt: new Date().toISOString(), ...data };
     try {
       await mkdir(dir, { recursive: true, mode: 0o700 });
       await appendFile(
         join(dir, "enquiries.jsonl"),
-        JSON.stringify({ createdAt: new Date().toISOString(), ...data }) + "\n",
+        JSON.stringify(record) + "\n",
         { mode: 0o600, flush: true },
       );
-      return reply(201);
     } catch {
       return reply(503);
+    }
+    reply(201);
+    if (notify) {
+      try {
+        await notify(record);
+      } catch {
+        console.error(
+          "Enquiry saved at %s but email failed. Check the enquiry log.",
+          record.createdAt,
+        );
+      }
     }
   };
 }

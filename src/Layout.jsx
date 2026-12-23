@@ -22,7 +22,7 @@ const primary = {
   gallery: "Gallery",
 };
 const extra = {
-  clients: "Clients",
+  clients: "Industries served",
   profile: "Company Profile",
   locations: "Service locations",
   process: "Borewell process",
@@ -50,8 +50,17 @@ export function Header({ active, open }) {
     nav = useRef(null),
     toggle = useRef(null);
   useEffect(() => {
+    if (expanded) nav.current.querySelector("a").focus({ preventScroll: true });
+  }, [expanded]);
+  useEffect(() => {
     function close(e) {
       if (e.type === "keydown" && e.key !== "Escape") return;
+      if (e.type === "keydown") {
+        if (toggle.current.getAttribute("aria-expanded") === "true")
+          toggle.current.focus();
+        else if (extras.current.open)
+          extras.current.querySelector("summary").focus();
+      }
       if (
         !extras.current.contains(e.target) ||
         e.type === "keydown" ||
@@ -79,7 +88,21 @@ export function Header({ active, open }) {
           <img src="/assets/mark.webp" alt="" />
           <img src="/assets/name.webp" alt="MANASVI INFRA ENGINEERING" />
         </Link>
-        <nav id="links" ref={nav} className={expanded ? "open" : ""}>
+        <nav
+          onBlur={(event) => {
+            if (
+              event.relatedTarget &&
+              !nav.current.contains(event.relatedTarget) &&
+              event.relatedTarget !== toggle.current
+            ) {
+              extras.current.open = false;
+              setExpanded(false);
+            }
+          }}
+          id="links"
+          ref={nav}
+          className={expanded ? "open" : ""}
+        >
           <Links group={primary} active={active} />
           <details className="extras" ref={extras}>
             <summary>

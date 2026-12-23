@@ -24,9 +24,12 @@ export function validate(input, services) {
       return null;
     record[field] = value.trim();
   }
+  const digits = record.callback.replace(/\D/g, "");
   if (
     !/^\+?[\d() -]+$/.test(record.callback) ||
-    !/^\d{8,15}$/.test(record.callback.replace(/\D/g, ""))
+    !/^\d{8,15}$/.test(digits) ||
+    /^(\d)\1+$/.test(digits) ||
+    /^(?:91|0)(\d)\1{9}$/.test(digits)
   )
     return null;
   if (

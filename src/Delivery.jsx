@@ -31,7 +31,7 @@ export function Enquiry({ kind, children }) {
       input.setCustomValidity(
         badEmail
           ? "Enter a valid email address."
-          : "Enter a phone number with 8 to 15 digits.",
+          : "Enter a valid callback number with 8 to 15 digits.",
       );
       input.reportValidity();
       input.setCustomValidity("");
@@ -97,18 +97,17 @@ export function Enquiry({ kind, children }) {
           <>
             {kind !== "contact" && (
               <label>
-                Callback number
+                Callback number (required to send directly)
                 <input
                   name="callback"
                   type="tel"
                   autoComplete="tel"
                   maxLength={25}
-                  placeholder="For direct submissions"
+                  placeholder="Phone with area or country code"
                 />
               </label>
             )}
             <p>
-              {kind !== "contact" && "To send directly, include your number. "}
               MANASVI INFRA ENGINEERING will store your details to handle this
               request.
             </p>

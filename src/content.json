@@ -345,11 +345,17 @@
   },
   "knowledge": {
     "title": "Knowledge centre | MANASVI INFRA ENGINEERING",
-    "description": "Read practical guides to apartment borewells, compact rigs, casing materials, site access, quotations and drilling records.",
+    "description": "Plan HDD crossings, rig access and borewell work with guides to route drawings, site photos, drilling costs and records.",
     "label": "Blog & guides",
     "heading": "Knowledge centre",
-    "intro": "Plan access, compare drilling quotes and know which records to keep.",
+    "intro": "Prepare a crossing enquiry, plan rig access or compare borewell quotations.",
     "articles": [
+      [
+        "crossing-checklist",
+        "Trenchless planning",
+        "What to send for an HDD quotation",
+        "A route sketch and a few site details help us assess a crossing before a site visit."
+      ],
       [
         "well-options",
         "Well planning",
@@ -418,7 +424,7 @@
     "intro": "The entrance, available working space and ground conditions all influence equipment selection.",
     "tag": "Site access",
     "section": "Which rig fits your site?",
-    "copy": "Send a photo looking in from the access road and another from the proposed drilling point. Include the gate width and any bends along the approach. Confirm availability and clearance before scheduling equipment.",
+    "copy": "Send approach photos, gate width and the space available for equipment. For a crossing, ask us to confirm rig dimensions, pullback capacity and the proposed pipe diameter against your route drawing. For a borewell, ask about mast clearance and compressor space.",
     "steps": [
       [
         "Horizontal directional drilling rigs",
@@ -518,7 +524,7 @@
     ]
   },
   "projects": {
-    "label": "Project portfolio",
+    "label": "Illustrated examples",
     "heading": "Infrastructure projects",
     "intro": "These illustrated examples show how access, ground conditions and nearby utilities shape the work. Ask Shrikant Pawar for a reference for a similar site.",
     "description": "These illustrated examples show how access, ground conditions and nearby utilities shape the work. Ask Shrikant Pawar for a reference for a similar site.",
@@ -527,7 +533,7 @@
       {
         "name": "Underground utility crossings",
         "service": "horizontal-directional-drilling",
-        "photo": "hdd.jpg",
+        "photo": "hdd-960.webp",
         "illustration": true,
         "alt": "Horizontal directional drilling rig on a hillside site",
         "text": "For a road crossing, the route must allow room on both sides for the rig and pipe string. The alignment accounts for existing buried services."
@@ -823,8 +829,8 @@
         "All services"
       ],
       [
-        "machinery",
-        "Explore machinery"
+        "crossing-checklist",
+        "View the crossing checklist"
       ]
     ]
   },
@@ -1172,11 +1178,12 @@
   "profile": {
     "label": "Company Profile",
     "heading": "MANASVI INFRA ENGINEERING",
-    "intro": "Based in Panvel, MANASVI INFRA ENGINEERING brings 16+ years of industry experience to trenchless construction, drilling, underground utilities and water management across Maharashtra.",
-    "description": "Based in Panvel, MANASVI INFRA ENGINEERING brings 16+ years of industry experience to trenchless construction, drilling, underground utilities and water management across Maharashtra.",
+    "intro": "Our Panvel team works with contractors, developers and housing societies across Maharashtra. Review our services below or print this profile for your procurement team.",
+    "description": "Print a company profile with our Panvel office contacts and 12 services covering trenchless crossings, underground utilities, drilling and water management.",
     "title": "Company profile | MANASVI INFRA ENGINEERING",
     "tag": "Our expertise",
-    "section": "Advanced Trenchless Solutions with Precision & Reliability"
+    "section": "Discuss a tender or request a site assessment",
+    "copy": "For tender enquiries, include the scope of work, location, submission date and any equipment specifications or project references you need."
   },
   "clients": {
     "label": "Clients",
@@ -1216,10 +1223,48 @@
     ]
   },
   "gallery": {
-    "label": "Site imagery",
-    "heading": "Photo & Video Gallery",
-    "intro": "Equipment and site illustrations for reference. For photos or video of a particular type of work, contact our Panvel office.",
-    "description": "Equipment and site illustrations for reference. For photos or video of a particular type of work, contact our Panvel office.",
-    "title": "Photo & Video Gallery | MANASVI INFRA ENGINEERING"
+    "label": "Gallery",
+    "heading": "On site with our crews",
+    "intro": "Watch directional drilling at Tata Steel and JNPA, earthing work for the bullet train project, borewell drilling and pump installation.",
+    "description": "Watch six project videos covering HDD at Tata Steel and JNPA, earthing, borewell drilling and pump installation. Explore illustrated worksites.",
+    "title": "Project videos and illustrations | MANASVI INFRA ENGINEERING"
+  },
+  "crossing-checklist": {
+    "title": "HDD crossing enquiry checklist | MANASVI INFRA ENGINEERING",
+    "label": "Trenchless planning",
+    "heading": "What to send for an HDD quotation",
+    "intro": "A route sketch and a few site details help us assess a crossing before a site visit.",
+    "description": "Prepare a directional drilling enquiry with crossing length, pipe size, entry and exit locations, available drawings and access details.",
+    "tag": "Quotation checklist",
+    "section": "Start with the route",
+    "copy": "Include the nearest landmark and your target dates. If a drawing is still under review, give its revision date and flag any dimensions that may change. Send drawings by email or attach them in WhatsApp.",
+    "steps": [
+      [
+        "Crossing length and location",
+        "Mark both ends on a plan and give the approximate length in metres. Identify the road, railway or other feature being crossed."
+      ],
+      [
+        "Pipe and duct details",
+        "List the material, outside diameter and number of pipes. Tell us who will supply and join the pipe."
+      ],
+      [
+        "Drawings and access",
+        "Share the route profile, available utility drawings and photos of both work areas. Show where vehicles can enter and where pipe can be laid out."
+      ],
+      [
+        "Approvals and timing",
+        "List approvals received, pending permissions and any restrictions on working hours."
+      ]
+    ],
+    "links": [
+      [
+        "contact",
+        "Discuss a crossing"
+      ],
+      [
+        "horizontal-directional-drilling",
+        "Explore directional drilling"
+      ]
+    ]
   }
 }

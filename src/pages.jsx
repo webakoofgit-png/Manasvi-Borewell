@@ -9,8 +9,6 @@ import {
   Award,
   Layers,
   MapPin,
-  Pause,
-  Play,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import pages from "./catalog.js";
@@ -154,12 +152,14 @@ const slides = [
 ];
 function HomeBanner({ open }) {
   const [slide, setSlide] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
+  const paused = reducedMotion || keyboardFocus;
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updateMotion = () => setPaused(motion.matches);
+    const updateMotion = () => setReducedMotion(motion.matches);
     const updateVisibility = () => setHidden(document.hidden);
     updateMotion();
     updateVisibility();
@@ -190,7 +190,11 @@ function HomeBanner({ open }) {
           event.target.matches(":focus-visible") &&
           !event.currentTarget.contains(event.relatedTarget)
         )
-          setPaused(true);
+          setKeyboardFocus(true);
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget))
+          setKeyboardFocus(false);
       }}
     >
       {slides.map(([photo], index) => (
@@ -243,12 +247,6 @@ function HomeBanner({ open }) {
             onClick={() => setSlide((slide + 1) % slides.length)}
           >
             <ArrowRight />
-          </button>
-          <button
-            aria-label={paused ? "Play slideshow" : "Pause slideshow"}
-            onClick={() => setPaused(!paused)}
-          >
-            {paused ? <Play /> : <Pause />}
           </button>
           <small>Equipment illustration</small>
         </div>

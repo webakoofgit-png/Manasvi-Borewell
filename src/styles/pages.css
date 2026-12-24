@@ -465,7 +465,32 @@ nav.open {
   margin: 1.4vw 0;
   font-weight: 700;
 }
-.intro span {
+.banner-stack {
+  display: grid;
+}
+.banner-stack > span {
+  grid-area: 1 / 1;
+  color: inherit;
+}
+.banner-stack > span[aria-hidden="true"] {
+  visibility: hidden;
+  opacity: 0;
+}
+.backdrop {
+  opacity: 0;
+}
+.backdrop.active {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .backdrop {
+    transition: opacity 600ms ease;
+  }
+  .banner-stack > span[aria-hidden="false"] {
+    transition: opacity 350ms ease;
+  }
+}
+.intro h1 span span {
   color: var(--highlight);
 }
 .intro p {

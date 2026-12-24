@@ -1,6 +1,6 @@
 import { ProjectGuide, Industries } from "./HomeSections";
 import { ProjectVideos } from "./ProjectVideos";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Contacts, OfficeDirections } from "./Contacts";
 import {
   ArrowLeft,
@@ -9,6 +9,8 @@ import {
   Award,
   Layers,
   MapPin,
+  Pause,
+  Play,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import pages from "./catalog.js";
@@ -150,53 +152,114 @@ const slides = [
     "We drill new wells, flush existing bores and replace submersible pumps. We also build recharge pits and wells for rainwater harvesting.",
   ],
 ];
-function Home({ open }) {
+function HomeBanner({ open }) {
   const [slide, setSlide] = useState(0);
-  const [photo, first, second, last, copy] = slides[slide];
+  const [paused, setPaused] = useState(false);
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotion = () => setPaused(motion.matches);
+    const updateVisibility = () => setHidden(document.hidden);
+    updateMotion();
+    updateVisibility();
+    motion.addEventListener("change", updateMotion);
+    document.addEventListener("visibilitychange", updateVisibility);
+    return () => {
+      motion.removeEventListener("change", updateMotion);
+      document.removeEventListener("visibilitychange", updateVisibility);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (paused || hidden) return;
+    const timer = window.setTimeout(
+      () => setSlide((slide + 1) % slides.length),
+      3000,
+    );
+    return () => window.clearTimeout(timer);
+  }, [slide, paused, hidden]);
+
   return (
-    <>
-      <section className="hero" aria-label="Engineering highlights">
-        <picture>
-          {slide === 0 && (
+    <section
+      className="hero"
+      aria-label="Engineering highlights"
+      aria-roledescription="carousel"
+      onFocus={(event) => {
+        if (
+          event.target.matches(":focus-visible") &&
+          !event.currentTarget.contains(event.relatedTarget)
+        )
+          setPaused(true);
+      }}
+    >
+      {slides.map(([photo], index) => (
+        <picture key={photo}>
+          {index === 0 && (
             <source media="(max-width: 700px)" srcSet="/assets/hdd-960.webp" />
           )}
           <img
-            className="backdrop"
+            className={index === slide ? "backdrop active" : "backdrop"}
             src={"/assets/" + photo}
             alt=""
-            fetchPriority="high"
+            fetchPriority={index === 0 ? "high" : "low"}
           />
         </picture>
-        <div className="wrap">
-          <div className="intro" aria-live="polite">
-            <div className="tag">MANASVI INFRA ENGINEERING</div>
-            <h1>
-              {first}
-              <br />
-              {second}
-              <br />
-              <span>{last}</span>
-            </h1>
-            <p>{copy}</p>
-            <QuoteButton open={open} />
-          </div>
-          <div className="controls">
-            <button
-              aria-label="Previous slide"
-              onClick={() => setSlide((slide + 2) % 3)}
-            >
-              <ArrowLeft />
-            </button>
-            <button
-              aria-label="Next slide"
-              onClick={() => setSlide((slide + 1) % 3)}
-            >
-              <ArrowRight />
-            </button>
-            <small>Equipment illustration</small>
-          </div>
+      ))}
+      <div className="wrap">
+        <div className="intro" aria-live={paused ? "polite" : "off"}>
+          <div className="tag">MANASVI INFRA ENGINEERING</div>
+          <h1 className="banner-stack">
+            {slides.map(([photo, first, second, last], index) => (
+              <span key={photo} aria-hidden={index !== slide}>
+                {first}
+                <br />
+                {second}
+                <br />
+                <span>{last}</span>
+              </span>
+            ))}
+          </h1>
+          <p className="banner-stack">
+            {slides.map(([photo, , , , copy], index) => (
+              <span key={photo} aria-hidden={index !== slide}>
+                {copy}
+              </span>
+            ))}
+          </p>
+          <QuoteButton open={open} />
         </div>
-      </section>
+        <div className="controls">
+          <button
+            aria-label="Previous slide"
+            onClick={() =>
+              setSlide((slide + slides.length - 1) % slides.length)
+            }
+          >
+            <ArrowLeft />
+          </button>
+          <button
+            aria-label="Next slide"
+            onClick={() => setSlide((slide + 1) % slides.length)}
+          >
+            <ArrowRight />
+          </button>
+          <button
+            aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+            onClick={() => setPaused(!paused)}
+          >
+            {paused ? <Play /> : <Pause />}
+          </button>
+          <small>Equipment illustration</small>
+        </div>
+      </div>
+    </section>
+  );
+}
+function Home({ open }) {
+  return (
+    <>
+      <HomeBanner open={open} />
       <section className="facts" aria-label="Company at a glance">
         <div className="wrap">
           <div>

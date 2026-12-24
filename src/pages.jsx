@@ -2,7 +2,14 @@ import { ProjectGuide, Industries } from "./HomeSections";
 import { ProjectVideos } from "./ProjectVideos";
 import { useState } from "react";
 import { Contacts, OfficeDirections } from "./Contacts";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Award,
+  Layers,
+  MapPin,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 import pages from "./catalog.js";
 import { Calculator, ContactForm, MessageForm } from "./forms";
@@ -190,20 +197,29 @@ function Home({ open }) {
           </div>
         </div>
       </section>
-      <div className="facts">
+      <section className="facts" aria-label="Company at a glance">
         <div className="wrap">
-          <span>
-            <strong>16+ years</strong> of industry experience
-          </span>
+          <div>
+            <Award aria-hidden="true" />
+            <span>
+              <strong>16+ years</strong> of industry experience
+            </span>
+          </div>
           <Link to="/services">
-            <strong>{pages.index.cards.length} services</strong> across
-            Maharashtra
+            <Layers aria-hidden="true" />
+            <span>
+              <strong>{pages.index.cards.length} services</strong> across
+              Maharashtra
+            </span>
           </Link>
           <Link to="/contact">
-            <strong>Panvel</strong> head office
+            <MapPin aria-hidden="true" />
+            <span>
+              <strong>Panvel</strong> Head office
+            </span>
           </Link>
         </div>
-      </div>
+      </section>
       <Crossing />
       <div className="wash">
         <Services home />

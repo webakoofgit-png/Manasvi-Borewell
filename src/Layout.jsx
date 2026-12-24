@@ -237,6 +237,13 @@ export function Footer({ open }) {
             <span>
               &copy; {new Date().getFullYear()} MANASVI INFRA ENGINEERING
             </span>
+            <a
+              href="https://webakoof.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Design by Webakoof
+            </a>
             <a href="#home">
               Back to top <ArrowUp size={16} />
             </a>

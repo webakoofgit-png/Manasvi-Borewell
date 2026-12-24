@@ -33,9 +33,35 @@
   color: var(--green);
   text-decoration: underline;
 }
-.video-grid small {
-  margin-top: 4px;
-  font-variant-numeric: tabular-nums;
+.video-frame {
+  position: relative;
+  container-type: inline-size;
+}
+.video-frame button {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: white;
+}
+/* Narrow native control bars can hide the speaker button. */
+@container (min-width: 195px) {
+  .video-frame button {
+    display: none;
+  }
+}
+.video-frame svg {
+  box-sizing: content-box;
+  background: #101918b3;
+  padding: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.video-frame button:is(:hover, :focus-visible) svg {
+  background: var(--green);
 }
 @media (max-width: 1099px) {
   .video-grid {

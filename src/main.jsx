@@ -6,7 +6,11 @@ import "./styles/pages.css";
 const root = document.getElementById("root");
 const app = (
   <BrowserRouter>
-    <App />
+    <App
+      initialServices={JSON.parse(
+        document.getElementById("service-data")?.textContent || "null",
+      )}
+    />
   </BrowserRouter>
 );
 if (

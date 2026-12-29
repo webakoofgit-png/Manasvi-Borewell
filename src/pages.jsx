@@ -1,3 +1,4 @@
+import { useCatalog } from "./Services";
 import { ProjectGuide, Industries } from "./HomeSections";
 import { Photos, useMedia, url, projectPhoto } from "./media";
 import { ProjectVideos } from "./ProjectVideos";
@@ -79,12 +80,16 @@ const disciplines = [
   ],
 ];
 function Services({ home }) {
+  const { catalog: pages, extra } = useCatalog();
+  const sections = extra.length
+    ? [...disciplines, ["More services", extra.map((row) => row.slug)]]
+    : disciplines;
   const media = useMedia();
   return (
     <section className="wrap section service-index" id="services">
       {home && <h2>Our services</h2>}
       <div className="disciplines">
-        {disciplines.map(([title, ids]) => (
+        {sections.map(([title, ids]) => (
           <section key={title}>
             <h3>{title}</h3>
             {ids.map((id) => (
@@ -272,6 +277,7 @@ function HomeBanner({ open }) {
   );
 }
 function Home({ open }) {
+  const { cards } = useCatalog();
   return (
     <>
       <HomeBanner open={open} />
@@ -286,8 +292,7 @@ function Home({ open }) {
           <Link to="/services">
             <Layers aria-hidden="true" />
             <span>
-              <strong>{pages.index.cards.length} services</strong> across
-              Maharashtra
+              <strong>{cards.length} services</strong> across Maharashtra
             </span>
           </Link>
           <Link to="/contact">
@@ -387,6 +392,7 @@ function Articles() {
   );
 }
 function Detail({ id, open, personRef }) {
+  const { catalog: pages, cards } = useCatalog();
   const media = useMedia();
   const data = pages[id];
   return (
@@ -450,7 +456,7 @@ function Detail({ id, open, personRef }) {
       <div>
         {id === "profile" && (
           <div className="topics">
-            {pages.index.cards.map(([id, , name]) => (
+            {cards.map(([id, , name]) => (
               <Link key={id} to={path(id)}>
                 {name}
               </Link>
@@ -484,6 +490,7 @@ function Detail({ id, open, personRef }) {
   );
 }
 export function Page(props) {
+  const { catalog: pages } = useCatalog();
   const media = useMedia();
   const { id } = props,
     data = pages[id];
@@ -509,7 +516,7 @@ export function Page(props) {
       ) : id === "gallery" ? (
         <>
           {media("gallery").length > 0 && (
-            <section className="wrap section">
+            <section className="wrap section gallery-uploads">
               <h1>Gallery</h1>
               <Photos items={media("gallery")} title="Site work" />
             </section>

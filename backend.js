@@ -11,6 +11,16 @@ import pages from "./src/content.json" with { type: "json" };
 import { mountMedia } from "./uploads.js";
 
 const services = pages.index.cards.map((c) => c[2]);
+const reserved = new Set(
+  [...services, "Help me choose"].map((name) => name.toLowerCase()),
+);
+export async function listServices(pool) {
+  return (
+    await pool.execute(
+      "SELECT slug,name,description FROM site_services ORDER BY id DESC",
+    )
+  )[0];
+}
 const token = () => randomBytes(32).toString("hex");
 const digest = (value) => createHash("sha256").update(value).digest("hex");
 const reject = (res, status) => res.status(status).json({ saved: false });
@@ -71,7 +81,21 @@ export async function mountBackend(app, env, pool, notify) {
   };
   api.post("/enquiries", limit("form", 20), async (req, res) => {
     if (!req.is("application/json")) return reject(res, 415);
-    const record = validate(req.body, services);
+    const names = services.slice();
+    const choice = req.body?.service;
+    if (
+      req.body?.kind === "quote" &&
+      typeof choice === "string" &&
+      choice.length <= 100 &&
+      !services.includes(choice) &&
+      choice !== "Help me choose"
+    ) {
+      const [match] = await sql("SELECT name FROM site_services WHERE name=?", [
+        choice,
+      ]);
+      if (match) names.push(match.name);
+    }
+    const record = validate(req.body, names);
     if (!record) return reject(res, 400);
     const { insertId } = await sql(
       "INSERT INTO site_enquiries(created_at,details) VALUES(UTC_TIMESTAMP(),?)",
@@ -86,6 +110,7 @@ export async function mountBackend(app, env, pool, notify) {
         console.error("Check alert for enquiry", insertId);
       }
   });
+  api.get("/services", async (req, res) => res.json(await listServices(pool)));
   api.get("/media", async (req, res) =>
     res.json(await sql("SELECT id,slot,path FROM site_media ORDER BY id DESC")),
   );
@@ -165,6 +190,49 @@ export async function mountBackend(app, env, pool, notify) {
     if (req.path === "/session") return res.json(logged);
     if (!logged) return reject(res, 401);
     next();
+  });
+  api.post("/services", async (req, res) => {
+    const { name, description = "", slug } = req.body || {};
+    if (
+      typeof name !== "string" ||
+      typeof description !== "string" ||
+      !name.trim() ||
+      name.length > 100 ||
+      description.length > 500
+    )
+      return reject(res, 400);
+    const clean = name.trim().replace(/\s+/g, " ");
+    if (reserved.has(clean.toLowerCase())) return reject(res, 409);
+    const details = description.trim();
+    const base = clean
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .slice(0, 72)
+      .replace(/^-|-$/g, "");
+    const key =
+      slug ??
+      "service-" + (base || "item") + "-" + randomBytes(4).toString("hex");
+    if (typeof key !== "string" || !/^service-[a-z0-9-]{1,90}$/.test(key))
+      return reject(res, 400);
+    try {
+      if (slug) {
+        const change = await sql(
+          "UPDATE site_services SET name=?,description=? WHERE slug=?",
+          [clean, details, key],
+        );
+        if (!change.affectedRows) return reject(res, 404);
+      } else
+        await sql(
+          "INSERT INTO site_services(slug,name,description) VALUES (?,?,?)",
+          [key, clean, details],
+        );
+      res
+        .status(slug ? 200 : 201)
+        .json({ slug: key, name: clean, description: details });
+    } catch (error) {
+      if (error.code === "ER_DUP_ENTRY") return reject(res, 409);
+      throw error;
+    }
   });
   api.get("/inbox", async (req, res) => {
     const rows = await sql("SELECT * FROM site_enquiries ORDER BY id DESC");

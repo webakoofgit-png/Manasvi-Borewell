@@ -5,10 +5,10 @@ import pages from "./catalog";
 import { path } from "./pages";
 export { site } from "./config";
 export const routes = Object.keys(pages).map(path);
-export function render(location) {
+export function render(location, initialServices) {
   return renderToString(
     <StaticRouter location={location}>
-      <App />
+      <App initialServices={initialServices} />
     </StaticRouter>,
   );
 }

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import pages from "./content.json" with { type: "json" };
+import { useCatalog } from "./Services";
 import { Enquiry } from "./Delivery";
 import { estimate, extras, limits } from "./enquiries";
 export function ContactForm({ personRef }) {
@@ -53,6 +53,7 @@ export function ContactForm({ personRef }) {
   );
 }
 export function QuoteForm({ service }) {
+  const { cards } = useCatalog();
   return (
     <Enquiry kind="quote">
       <label>
@@ -72,7 +73,7 @@ export function QuoteForm({ service }) {
         Service
         <select name="service" defaultValue={service || "Help me choose"}>
           <option>Help me choose</option>
-          {pages.index.cards.map(([id, , name]) => (
+          {cards.map(([id, , name]) => (
             <option key={id}>{name}</option>
           ))}
         </select>

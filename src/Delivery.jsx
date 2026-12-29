@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { phone, recipient, storage, track } from "./config";
 import { message, validate, validEmail } from "./enquiries";
-import pages from "./content.json" with { type: "json" };
-const services = pages.index.cards.map((card) => card[2]);
+import { useCatalog } from "./Services";
 
 export function Enquiry({ kind, children }) {
+  const services = useCatalog().cards.map((card) => card[2]);
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);

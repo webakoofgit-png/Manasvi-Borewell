@@ -1,5 +1,6 @@
 import express from "express";
-import { connect, mountBackend } from "./backend.js";
+import { documentHtml } from "./scripts/document.js";
+import { connect, mountBackend, listServices } from "./backend.js";
 import { createReadStream, statSync } from "node:fs";
 import { readFile, readdir } from "node:fs/promises";
 import { resolve, extname, join } from "node:path";
@@ -56,7 +57,30 @@ app.use((req, res, next) => {
 if (process.env.TRUST_PROXY_HOPS)
   app.set("trust proxy", Number(process.env.TRUST_PROXY_HOPS));
 if (process.env.MYSQL_DATABASE) {
-  await mountBackend(app, process.env, connect(process.env), notify);
+  const pool = connect(process.env);
+  await mountBackend(app, process.env, pool, notify);
+  const { render, site } = await import("./.render/render.js");
+  const template = await readFile(".render/template.html", "utf8");
+  app.get(/^\/service-[a-z0-9-]+\/?$/, async (req, res, next) => {
+    const route = req.path.replace(/\/$/, "");
+    const rows = await listServices(pool);
+    if (!rows.some((row) => "/" + row.slug === route)) return next();
+    res
+      .set("Cache-Control", "no-cache")
+      .send(documentHtml(template, route, render(route, rows), rows));
+  });
+  if (site) {
+    const xml = await readFile(join(dir, "sitemap.xml"), "utf8");
+    app.get("/sitemap.xml", async (req, res) => {
+      const entries = (await listServices(pool))
+        .map(({ slug }) => "<url><loc>" + site + "/" + slug + "</loc></url>")
+        .join("");
+      res
+        .type("xml")
+        .set("Cache-Control", "no-cache")
+        .send(xml.replace("</urlset>", entries + "</urlset>"));
+    });
+  }
 } else {
   if (
     process.env.NODE_ENV === "production" ||

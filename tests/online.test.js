@@ -58,6 +58,7 @@ const quote = {
 test("Express protects private records and checks enquiry inputs", async (t) => {
   const api = await fixture(t, { execute: async () => [[]] });
   await api("inbox", null, 401);
+  await api("services", { name: "Test" }, 401);
   await api("remove", { id: 1, path: null }, 401);
   await api("enquiries", {}, 400);
   assert.equal(await api("session"), false);
@@ -116,6 +117,35 @@ test(
         form.set("path", old.path);
       }
       return api("upload", form, expected);
+    }
+    await api("services", { name: " " }, 400);
+    const name = "Sample " + Date.now();
+    const created = await api("services", { name }, 201);
+    try {
+      await api("services", { name }, 409);
+      const updated = await api("services", {
+        ...created,
+        name: name + " updated",
+        description: "Details",
+      });
+      assert.equal(updated.slug, created.slug);
+      assert.deepEqual(
+        (await api("services")).find((x) => x.slug === created.slug),
+        updated,
+      );
+      await api("enquiries", { ...quote, service: updated.name }, 201);
+      const [entry] = await api("inbox");
+      assert.equal(entry.details.service, updated.name);
+      await api("delete-enquiry", { id: entry.id });
+      const photo = await upload(
+        "public/assets/home.webp",
+        "service-" + updated.slug,
+      );
+      await api("remove", photo);
+    } finally {
+      await pool.execute("DELETE FROM site_services WHERE slug=?", [
+        created.slug,
+      ]);
     }
     await upload("package.json", "gallery", null, 415);
     const first = await upload("public/assets/farm.webp", "banner-0");

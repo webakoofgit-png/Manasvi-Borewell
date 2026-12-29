@@ -46,10 +46,18 @@ export function mountMedia(app, api, sql, dir) {
     let pending = req.file.path;
     try {
       const { slot, path: previous } = req.body;
+      const custom =
+        typeof slot === "string" &&
+        /^service-service-[a-z0-9-]{1,90}$/.test(slot) &&
+        (
+          await sql("SELECT 1 FROM site_services WHERE slug=?", [
+            slot.slice("service-".length),
+          ])
+        ).length > 0;
       const id = Number(req.body.id || 0);
       const type = await fileTypeFromFile(pending);
       if (
-        !slots.has(slot) ||
+        (!slots.has(slot) && !custom) ||
         !Number.isInteger(id) ||
         id < 0 ||
         (id && !allowed.test(previous))

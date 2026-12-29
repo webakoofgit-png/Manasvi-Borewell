@@ -5,7 +5,7 @@ React and Vite generate public pages. Node.js and Express serve those pages, /ad
 ## Deploy to Hostinger
 
 1. Create a [Node.js web app](https://www.hostinger.com/support/how-to-deploy-a-nodejs-website-in-hostinger/) with Express. Use Node 24, install with `npm ci`, build with `npm run build` and start with `npm start` (entry file `server.js`). Upload the project root including package-lock.json. The server needs the source content files, dependencies and generated dist folder. It listens on the supplied PORT.
-2. Create a dedicated MySQL database and user. Import [hostinger/schema.sql](hostinger/schema.sql) using the hosting database manager. Use the database hostname, database name and username shown there. The application needs SELECT, INSERT, UPDATE and DELETE on its tables.
+2. Create a dedicated MySQL database and user. Import [hostinger/schema.sql](hostinger/schema.sql) using the hosting database manager. For existing databases, run the schema again to add site_services. Keep the generated .render directory alongside dist when running server.js. Use the database hostname, database name and username shown there. The application needs SELECT, INSERT, UPDATE and DELETE on its tables.
 3. Set the environment variables from [.env.example](.env.example) in hPanel. Use your exact public HTTPS origin for VITE_SITE_URL at build time and runtime, without a path. Redirect alternative domains to that origin. Set VITE_STATIC_ONLY=false. Use MYSQL_SSL=true for a remote TLS connection. Keep credentials in server variables only.
 4. Set UPLOAD_DIR to an absolute, writable, persistent folder outside the deployed source and dist. Verify that it survives a redeploy before adding client media. Back up this folder and MySQL together. Restrict access to backups. Set TRUST_PROXY_HOPS only if the trusted proxy count is known, otherwise rate limits use the socket address.
 5. Set ADMIN_EMAIL to the one permitted administrator. Configure SMTP_HOST, SMTP_PORT, SMTP_USER and SMTP_PASS with a working mailbox. Port 465 uses implicit TLS, other ports use STARTTLS. SMTP_FROM defaults to SMTP_USER. LEAD_EMAIL defaults to the business email in src/business.json.
@@ -14,7 +14,7 @@ React and Vite generate public pages. Node.js and Express serve those pages, /ad
 
 ## Client workflow
 
-The dashboard manages photos and videos only. The developer maintains text, service names and project descriptions. Upload JPG, PNG or WebP photos and MP4 or WebM videos below 50 MB each. The browser converts images to WebP at up to 1920 pixels. Keep original files separately. Removing a custom banner restores the original. Original gallery clips can be hidden or shown. Check hosting upload limits with a typical phone video.
+In Admin > Services > Add service, enter a name and an optional description, then publish and add a photo. Edit details keeps the same page address. Built-in services support photo updates only. Upload JPG, PNG or WebP photos and MP4 or WebM videos below 50 MB each. The browser converts images to WebP at up to 1920 pixels. Keep original files separately. Removing a custom banner restores the original. Original gallery clips can be hidden or shown. Check hosting upload limits with a typical phone video.
 
 ## Development
 

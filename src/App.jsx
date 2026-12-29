@@ -5,9 +5,10 @@ import { Link, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Page, path } from "./pages";
 import { Header, Footer, QuoteDialog } from "./Layout";
 import { Metadata } from "./Metadata";
-import pages from "./catalog.js";
+import { ServiceProvider, useCatalog } from "./Services";
 import { track } from "./config";
 function Site({ id }) {
+  const { catalog: pages } = useCatalog();
   const dialog = useRef(null),
     personRef = useRef(null);
   const data = pages[id],
@@ -35,7 +36,16 @@ function Legacy({ id }) {
   const { search, hash } = useLocation();
   return <Navigate replace to={path(id) + search + hash} />;
 }
-export function App() {
+export function App({ initialServices }) {
+  return (
+    <ServiceProvider initial={initialServices}>
+      <SiteRoutes />
+    </ServiceProvider>
+  );
+}
+function SiteRoutes() {
+  const { catalog: pages, loading, failed } = useCatalog();
+  const extraPath = useLocation().pathname.startsWith("/service-");
   return (
     <MediaProvider>
       <Routes>
@@ -62,12 +72,20 @@ export function App() {
         <Route
           path="*"
           element={
-            <main className="wrap section">
-              <title>Page not found | MANASVI INFRA ENGINEERING</title>
-              <meta name="robots" content="noindex" />
-              <h1>Page not found</h1>
-              <Link to="/">Return home</Link>
-            </main>
+            extraPath && (loading || failed) ? (
+              <main className="wrap section" role="status">
+                {loading
+                  ? "Loading service…"
+                  : "Unable to load this service. Please refresh."}
+              </main>
+            ) : (
+              <main className="wrap section">
+                <title>Page not found | MANASVI INFRA ENGINEERING</title>
+                <meta name="robots" content="noindex" />
+                <h1>Page not found</h1>
+                <Link to="/">Return home</Link>
+              </main>
+            )
           }
         />
       </Routes>

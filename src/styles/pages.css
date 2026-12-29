@@ -901,6 +901,19 @@ fieldset {
   gap: 14px;
   margin: 20px 0;
 }
+.gallery-uploads .site-photos {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 959px) {
+  .gallery-uploads .site-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 599px) {
+  .gallery-uploads .site-photos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .site-photos img,
 .site-photos video,
 .service-photo {

@@ -1,6 +1,8 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { render, routes, site } from "../.render/render.js";
+import { documentHtml } from "./document.js";
 const template = await readFile("dist/index.html", "utf8");
+await writeFile(".render/template.html", template);
 await mkdir("dist/admin", { recursive: true });
 await writeFile(
   "dist/admin/index.html",
@@ -10,27 +12,9 @@ await writeFile(
   ),
 );
 for (const route of [...routes, "/404"]) {
-  let head = "";
-  const html = render(route).replace(
-    /<title>.*?<\/title>|<meta [^>]+>|<link [^>]+>/g,
-    (tag) => {
-      head += tag;
-      return "";
-    },
-  );
   const folder = "dist" + route;
   if (route !== "/404") await mkdir(folder, { recursive: true });
-  const output = template
-    .replace("</head>", () => head + "</head>")
-    .replace(
-      '<div id="root"></div>',
-      () =>
-        '<div id="root" data-path="' +
-        (route === "/" ? "" : route) +
-        '">' +
-        html +
-        "</div>",
-    );
+  const output = documentHtml(template, route, render(route));
   await writeFile(
     route === "/404" ? "dist/404.html" : folder + "/index.html",
     output,

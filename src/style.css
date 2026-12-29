@@ -73,8 +73,23 @@ article button,
 .brand img:first-child {
   width: 30%;
 }
-.brand img + img {
-  width: 67%;
+.brand, .footer-logo {
+  container-type: inline-size;
+}
+.wordmark {
+  color: #092e54;
+  font-size: 13cqw;
+  letter-spacing: 0.045em;
+  font-weight: 800;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+.wordmark small {
+  display: block;
+  font-size: 5.5cqw;
+  color: #895b0c;
+  letter-spacing: 0.04em;
+  margin-top: 0.24em;
 }
 .btn {
   display: inline-flex;

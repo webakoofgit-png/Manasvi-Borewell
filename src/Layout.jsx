@@ -32,6 +32,16 @@ const extra = {
   testimonials: "Customer feedback",
 };
 const contact = { contact: "Contact Us" };
+function Brand() {
+  return (
+    <>
+      <img src="/assets/mark.webp" alt="" />
+      <span className="wordmark">
+        MANASVI <small>INFRA ENGINEERING</small>
+      </span>
+    </>
+  );
+}
 function Links({ group, active }) {
   return Object.entries(group).map(([key, name]) => (
     <Link
@@ -85,8 +95,7 @@ export function Header({ active, open }) {
     <header>
       <div className="wrap bar">
         <Link className="brand" to="/">
-          <img src="/assets/mark.webp" alt="" />
-          <img src="/assets/name.webp" alt="MANASVI INFRA ENGINEERING" />
+          <Brand />
         </Link>
         <nav
           onBlur={(event) => {
@@ -155,8 +164,7 @@ export function Footer({ open }) {
           <div className="footer-columns">
             <div className="footer-company">
               <Link to="/" className="footer-logo" aria-label="Manasvi home">
-                <img src="/assets/mark.webp" alt="" />
-                <img src="/assets/name.webp" alt="Manasvi Borewell" />
+                <Brand />
               </Link>
               <p>
                 Trenchless engineering, drilling and underground utility

@@ -33,10 +33,9 @@ function ProjectClip({ src, poster, title }) {
         src={src}
         poster={poster}
         aria-label={title}
-        autoPlay
+        preload="none"
         muted
         controls
-        loop
         playsInline
         onVolumeChange={(event) => setMuted(event.currentTarget.muted)}
       />
@@ -66,7 +65,15 @@ export function ProjectVideos() {
     <section className="wrap video-section" aria-labelledby="video-title">
       <div className="tag">Gallery</div>
       <h1 id="video-title">Project videos</h1>
-      <div className="video-grid" onVolumeChange={keepOneAudible}>
+      <div
+        className="video-grid"
+        onVolumeChange={keepOneAudible}
+        onPlay={(event) => {
+          for (const clip of event.currentTarget.querySelectorAll("video")) {
+            if (clip !== event.target) clip.pause();
+          }
+        }}
+      >
         {videos.map(([src, key, title, service]) => (
           <div key={key}>
             <ProjectClip

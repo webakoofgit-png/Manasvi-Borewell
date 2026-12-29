@@ -350,6 +350,12 @@
     "heading": "Knowledge centre",
     "intro": "Prepare a crossing enquiry, plan rig access or compare borewell quotations.",
     "articles": [
+        [
+          "groundwater-survey",
+          "Well planning",
+          "Choosing a borewell location",
+          "Compare possible drilling points using nearby well records and equipment access."
+        ],
       [
         "crossing-checklist",
         "Trenchless planning",

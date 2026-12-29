@@ -1,0 +1,7 @@
+{
+  "build": { "env": { "VITE_STATIC_ONLY": "true" } },
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/:page.html", "destination": "/:page", "permanent": true }
+  ]
+}

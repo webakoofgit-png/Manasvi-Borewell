@@ -72,9 +72,6 @@
 .footer-logo img:first-child {
   width: 30%;
 }
-.footer-logo img + img {
-  width: 67%;
-}
 .footer-company p {
   color: inherit;
   margin: 21px 0;

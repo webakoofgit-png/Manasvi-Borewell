@@ -38,7 +38,7 @@ export function createNotifier(env, transport = createTransport) {
     disableFileAccess: true,
     disableUrlAccess: true,
   });
-  return (record) =>
+  const notify = (record) =>
     mailer.sendMail({
       from: SMTP_FROM || SMTP_USER,
       to: LEAD_EMAIL || business.email,
@@ -48,4 +48,14 @@ export function createNotifier(env, transport = createTransport) {
         .map(([key, value]) => key + ": " + value)
         .join("\n"),
     });
+  notify.reset = (to, link) =>
+    mailer.sendMail({
+      from: SMTP_FROM || SMTP_USER,
+      to,
+      subject: "Set your Manasvi password",
+      text:
+        "Open this link within 20 minutes to choose a password. If you did not request it, ignore this message.\n" +
+        link,
+    });
+  return notify;
 }

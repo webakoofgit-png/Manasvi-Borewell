@@ -895,3 +895,30 @@ fieldset {
     gap: 2.4vw;
   }
 }
+.site-photos:not(:empty) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.site-photos img,
+.site-photos video,
+.service-photo {
+  display: block;
+  object-fit: cover;
+  width: 100%;
+  aspect-ratio: 4/3;
+  border-radius: 14px;
+}
+.site-photos video {
+  background: #14231b;
+  object-fit: contain;
+}
+.service-photo {
+  margin-bottom: 12px;
+  aspect-ratio: 16/9;
+}
+.scene .site-photos {
+  max-height: 480px;
+  overflow-y: auto;
+}

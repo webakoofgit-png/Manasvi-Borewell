@@ -1,4 +1,5 @@
-import { createServer } from "node:http";
+import express from "express";
+import { connect, mountBackend } from "./backend.js";
 import { createReadStream, statSync } from "node:fs";
 import { readFile, readdir } from "node:fs/promises";
 import { resolve, extname, join } from "node:path";
@@ -9,6 +10,8 @@ import pages from "./src/catalog.js";
 const dir = resolve("dist");
 const files = new Map([
   ["/", "index.html"],
+  ["/admin", "admin/index.html"],
+  ["/admin/", "admin/index.html"],
   ["/robots.txt", "robots.txt"],
 ]);
 for (const file of await readdir(dir))
@@ -38,9 +41,36 @@ for (const id of Object.keys(pages)) {
 const notify = createNotifier(process.env);
 if (!notify)
   console.warn(
-    "Email alerts are off. Monitor saved leads with npm run enquiries.",
+    "Email is off. Configure SMTP for password setup and enquiry alerts.",
   );
-const api = createApi(undefined, notify);
+const app = express();
+app.disable("x-powered-by");
+app.use((req, res, next) => {
+  res.set({
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+  });
+  next();
+});
+if (process.env.TRUST_PROXY_HOPS)
+  app.set("trust proxy", Number(process.env.TRUST_PROXY_HOPS));
+if (process.env.MYSQL_DATABASE) {
+  await mountBackend(app, process.env, connect(process.env), notify);
+} else {
+  if (
+    process.env.NODE_ENV === "production" ||
+    process.env.ADMIN_EMAIL ||
+    process.env.MYSQL_USER
+  )
+    throw Error("Set MYSQL_DATABASE for the admin panel");
+  console.warn(
+    "Local files only: admin disabled. Configure MySQL to enable the dashboard.",
+  );
+  app.all("/api/enquiries", createApi(undefined, notify));
+  app.get("/api/media", (req, res) => res.json([]));
+  app.get("/api/session", (req, res) => res.json(false));
+}
 const videoSizes = new Map();
 const compressed = new Map();
 for (const file of new Set([...files.values(), "404.html"])) {
@@ -76,53 +106,55 @@ function streamVideo(req, res, file) {
   stream.on("error", () => res.destroy());
   stream.pipe(res);
 }
-createServer(async (req, res) => {
-  const [path, query] = req.url.split(/\?(.*)/s);
-  res.setHeader("X-Content-Type-Options", "nosniff");
-  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
-  if (path === "/api/enquiries") return api(req, res);
-  if (!["GET", "HEAD"].includes(req.method)) {
-    res.writeHead(405);
-    return res.end();
-  }
-  if (redirects.has(path)) {
-    res.writeHead(301, {
-      Location: redirects.get(path) + (query ? "?" + query : ""),
-    });
-    return res.end();
-  }
-  const file = files.get(path);
-  if (videoSizes.has(file)) return streamVideo(req, res, file);
-  try {
-    const name = file || "404.html";
-    const gzip =
-      compressed.has(name) &&
-      req.headers["accept-encoding"]
-        ?.split(",")
-        .some((value) =>
-          /^gzip(?:\s*;\s*q=(?:1(?:\.0*)?|0\.\d*[1-9]\d*))?$/i.test(
-            value.trim(),
-          ),
-        );
-    if (compressed.has(name)) res.setHeader("Vary", "Accept-Encoding");
-    if (gzip) res.setHeader("Content-Encoding", "gzip");
-    const bytes = gzip ? compressed.get(name) : await readFile(join(dir, name));
-    res.writeHead(file ? 200 : 404, {
-      "Content-Type": types[extname(file || "404.html")],
-      "Cache-Control": file?.startsWith("assets/")
-        ? "public,max-age=86400"
-        : "no-cache",
-    });
-    res.end(bytes);
-  } catch {
-    res.writeHead(500);
-    res.end();
-  }
-}).listen(
-  Number(process.env.PORT || 4279),
-  process.env.HOST || "127.0.0.1",
-  () =>
-    console.log(
-      "Manasvi server listening on port " + (process.env.PORT || 4279),
-    ),
-);
+app
+  .use(async (req, res) => {
+    const [path, query] = req.url.split(/\?(.*)/s);
+
+    if (!["GET", "HEAD"].includes(req.method)) {
+      res.writeHead(405);
+      return res.end();
+    }
+    if (redirects.has(path)) {
+      res.writeHead(301, {
+        Location: redirects.get(path) + (query ? "?" + query : ""),
+      });
+      return res.end();
+    }
+    const file = files.get(path);
+    if (videoSizes.has(file)) return streamVideo(req, res, file);
+    try {
+      const name = file || "404.html";
+      const gzip =
+        compressed.has(name) &&
+        req.headers["accept-encoding"]
+          ?.split(",")
+          .some((value) =>
+            /^gzip(?:\s*;\s*q=(?:1(?:\.0*)?|0\.\d*[1-9]\d*))?$/i.test(
+              value.trim(),
+            ),
+          );
+      if (compressed.has(name)) res.setHeader("Vary", "Accept-Encoding");
+      if (gzip) res.setHeader("Content-Encoding", "gzip");
+      const bytes = gzip
+        ? compressed.get(name)
+        : await readFile(join(dir, name));
+      res.writeHead(file ? 200 : 404, {
+        "Content-Type": types[extname(file || "404.html")],
+        "Cache-Control": file?.startsWith("assets/")
+          ? "public,max-age=86400"
+          : "no-cache",
+      });
+      res.end(bytes);
+    } catch {
+      res.writeHead(500);
+      res.end();
+    }
+  })
+  .listen(
+    Number(process.env.PORT || 4279),
+    process.env.HOST || (process.env.PORT ? "0.0.0.0" : "127.0.0.1"),
+    () =>
+      console.log(
+        "Manasvi server listening on port " + (process.env.PORT || 4279),
+      ),
+  );

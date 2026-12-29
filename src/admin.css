@@ -1,0 +1,210 @@
+﻿.admin {
+  background: #f2f7f4;
+  min-height: 100dvh;
+  color: #16372e;
+  padding: 28px 16px 90px;
+  overflow-wrap: anywhere;
+}
+.admin .desk {
+  max-width: 830px;
+  margin: auto;
+}
+.admin .company {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #146441;
+  margin-bottom: 18px;
+}
+.admin h1 {
+  font-size: clamp(26px, 5vw, 36px);
+  margin: 18px 0;
+  line-height: 1.18;
+}
+.admin h2 {
+  font-size: 23px;
+  margin: 12px 0;
+}
+.admin .tiles,
+.admin .thumbs {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+}
+.admin .panel {
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid #dce8e0;
+  padding: 20px;
+  min-width: 0;
+  box-shadow: 0 4px 14px #0b402108;
+}
+.admin section,
+.admin article {
+  margin: 12px 0;
+}
+.admin .login {
+  max-width: 410px;
+  margin: 7vh auto;
+  gap: 16px;
+  padding: 28px;
+}
+.admin button,
+.admin .actions a,
+.admin .primary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  min-height: 46px;
+  padding: 10px 14px;
+  color: #056137;
+  font-size: 16px;
+  font-weight: 650;
+  background: #e2f3e9;
+}
+.admin button.tile {
+  background: white;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 18px;
+  min-height: 110px;
+  padding: 18px;
+  border-radius: 18px;
+}
+.admin .tile img {
+  width: 85px;
+  height: 78px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.admin strong {
+  font-size: 18px;
+  display: block;
+  color: #18382d;
+}
+.admin small {
+  display: block;
+  color: #52695e;
+  font-weight: 500;
+  font-size: 14px;
+}
+.admin .actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+.admin .actions .primary,
+.admin .primary {
+  background: #087742;
+  color: white;
+}
+.admin .danger {
+  background: #fff0ee;
+  color: #952819;
+}
+.admin .picker {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.admin .picker input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+  height: 100%;
+}
+.admin .picker:focus-within {
+  outline: 3px solid #164282;
+}
+.admin .upload {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+}
+.admin .media-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  background: #edf3f0;
+}
+.admin .media-options button {
+  background: transparent;
+  padding-inline: 4px;
+}
+.admin .media-options button[aria-pressed="true"] {
+  color: white;
+  background: #16372e;
+}
+.admin img:not([width]),
+.admin video {
+  display: block;
+  width: 100%;
+  max-height: 330px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #edf3f0;
+}
+.admin button.tile img {
+  width: 85px;
+  height: 78px;
+  object-fit: cover;
+}
+.admin svg {
+  flex: none;
+}
+.admin button:hover,
+.admin .picker:hover {
+  filter: brightness(0.95);
+}
+.admin [role="alert"] {
+  color: #a62a1c;
+}
+.admin [role="status"] {
+  font-weight: 600;
+}
+.admin p:empty {
+  display: none;
+}
+.admin .thumbs {
+  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+}
+@media (max-width: 420px) {
+  .admin button.tile {
+    min-height: 88px;
+    padding: 12px 16px;
+  }
+  .admin .panel {
+    padding: 14px;
+  }
+  .admin .actions a,
+  .admin button {
+    padding-inline: 10px;
+    font-size: 15px;
+  }
+}
+.admin .password-field > div {
+  position: relative;
+}
+.admin .password-field input {
+  padding-right: 50px;
+}
+.admin .password-field button {
+  position: absolute;
+  right: 1px;
+  top: 1px;
+  bottom: 1px;
+  background: transparent;
+  min-height: 0;
+  width: 44px;
+}

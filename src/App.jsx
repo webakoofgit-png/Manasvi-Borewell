@@ -1,4 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, lazy, Suspense } from "react";
+import { MediaProvider } from "./media";
+const Admin = lazy(() => import("./Admin"));
 import { Link, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Page, path } from "./pages";
 import { Header, Footer, QuoteDialog } from "./Layout";
@@ -35,26 +37,40 @@ function Legacy({ id }) {
 }
 export function App() {
   return (
-    <Routes>
-      {Object.keys(pages).flatMap((id) => [
-        <Route key={id} path={path(id)} element={<Site key={id} id={id} />} />,
+    <MediaProvider>
+      <Routes>
         <Route
-          key={id + ".html"}
-          path={"/" + id + ".html"}
-          element={<Legacy id={id} />}
-        />,
-      ])}
-      <Route
-        path="*"
-        element={
-          <main className="wrap section">
-            <title>Page not found | MANASVI INFRA ENGINEERING</title>
-            <meta name="robots" content="noindex" />
-            <h1>Page not found</h1>
-            <Link to="/">Return home</Link>
-          </main>
-        }
-      />
-    </Routes>
+          path="/admin"
+          element={
+            <Suspense fallback={<p>Opening admin...</p>}>
+              <Admin />
+            </Suspense>
+          }
+        />
+        {Object.keys(pages).flatMap((id) => [
+          <Route
+            key={id}
+            path={path(id)}
+            element={<Site key={id} id={id} />}
+          />,
+          <Route
+            key={id + ".html"}
+            path={"/" + id + ".html"}
+            element={<Legacy id={id} />}
+          />,
+        ])}
+        <Route
+          path="*"
+          element={
+            <main className="wrap section">
+              <title>Page not found | MANASVI INFRA ENGINEERING</title>
+              <meta name="robots" content="noindex" />
+              <h1>Page not found</h1>
+              <Link to="/">Return home</Link>
+            </main>
+          }
+        />
+      </Routes>
+    </MediaProvider>
   );
 }

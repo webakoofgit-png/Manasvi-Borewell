@@ -8,7 +8,8 @@ import drilling from "./videos/Borewell Drilling-4.5,6.5.mp4";
 import pump from "./videos/Pump Installation Work.mp4";
 import water from "./videos/Water Borewell.mp4";
 
-const videos = [
+import { useMedia } from "./media";
+export const videos = [
   [tata, "tata", "HDD at Tata Steel", "horizontal-directional-drilling"],
   [jnpa, "jnpa", "HDD at JNPA", "horizontal-directional-drilling"],
   [
@@ -54,6 +55,11 @@ function ProjectClip({ src, poster, title }) {
 }
 
 export function ProjectVideos() {
+  const media = useMedia();
+  const visible = videos.filter(([, key]) => !media("clip-" + key).length);
+  const Heading = media("gallery").length ? "h2" : "h1";
+  if (!visible.length)
+    return media("gallery").length ? null : <h1 className="wrap">Gallery</h1>;
   function keepOneAudible(event) {
     if (event.target.muted) return;
     for (const clip of event.currentTarget.querySelectorAll("video")) {
@@ -64,7 +70,7 @@ export function ProjectVideos() {
   return (
     <section className="wrap video-section" aria-labelledby="video-title">
       <div className="tag">Gallery</div>
-      <h1 id="video-title">Project videos</h1>
+      <Heading id="video-title">Project videos</Heading>
       <div
         className="video-grid"
         onVolumeChange={keepOneAudible}
@@ -74,7 +80,7 @@ export function ProjectVideos() {
           }
         }}
       >
-        {videos.map(([src, key, title, service]) => (
+        {visible.map(([src, key, title, service]) => (
           <div key={key}>
             <ProjectClip
               src={src}

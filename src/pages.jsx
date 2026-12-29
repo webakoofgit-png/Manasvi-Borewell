@@ -1,4 +1,5 @@
 import { ProjectGuide, Industries } from "./HomeSections";
+import { Photos, useMedia, url, projectPhoto } from "./media";
 import { ProjectVideos } from "./ProjectVideos";
 import { useEffect, useState } from "react";
 import { Contacts, OfficeDirections } from "./Contacts";
@@ -78,6 +79,7 @@ const disciplines = [
   ],
 ];
 function Services({ home }) {
+  const media = useMedia();
   return (
     <section className="wrap section service-index" id="services">
       {home && <h2>Our services</h2>}
@@ -88,6 +90,14 @@ function Services({ home }) {
             {ids.map((id) => (
               <Link key={id} to={path(id)}>
                 <div>
+                  {!home && media("service-" + id).length > 0 && (
+                    <img
+                      className="service-photo"
+                      src={url(media("service-" + id)[0].path)}
+                      alt=""
+                      loading="lazy"
+                    />
+                  )}
                   {pages[id].service}
                   {!home && <p>{pages[id].intro}</p>}
                 </div>
@@ -151,6 +161,7 @@ const slides = [
   ],
 ];
 function HomeBanner({ open }) {
+  const media = useMedia();
   const [slide, setSlide] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [keyboardFocus, setKeyboardFocus] = useState(false);
@@ -199,12 +210,16 @@ function HomeBanner({ open }) {
     >
       {slides.map(([photo], index) => (
         <picture key={photo}>
-          {index === 0 && (
+          {index === 0 && !media("banner-0").length && (
             <source media="(max-width: 700px)" srcSet="/assets/hdd-960.webp" />
           )}
           <img
             className={index === slide ? "backdrop active" : "backdrop"}
-            src={"/assets/" + photo}
+            src={
+              media("banner-" + index).length
+                ? url(media("banner-" + index)[0].path)
+                : "/assets/" + photo
+            }
             alt=""
             fetchPriority={index === 0 ? "high" : "low"}
           />
@@ -248,7 +263,9 @@ function HomeBanner({ open }) {
           >
             <ArrowRight />
           </button>
-          <small>Equipment illustration</small>
+          {!media("banner-" + slide).length && (
+            <small>Equipment illustration</small>
+          )}
         </div>
       </div>
     </section>
@@ -326,17 +343,24 @@ function Home({ open }) {
   );
 }
 function Projects() {
+  const media = useMedia();
   return (
     <section className="wrap section">
       <More link={["gallery", "Watch project videos"]} />
       {pages.projects.scenes.map(
         ({ name, text, alt, service, photo, illustration }, i) => (
           <div className="scene" key={name}>
-            <img src={"/assets/" + photo} alt={alt} loading="lazy" />
+            {media("project-" + service).length ? (
+              <Photos items={media("project-" + service)} title={name} />
+            ) : (
+              <img src={"/assets/" + photo} alt={alt} loading="lazy" />
+            )}
             <div>
               <div className="tag">
                 Example 0{i + 1}
-                {illustration && " · AI illustration"}
+                {illustration &&
+                  !media("project-" + service).length &&
+                  " · AI illustration"}
               </div>
               <h2>{name}</h2>
               <p>{text}</p>
@@ -363,12 +387,16 @@ function Articles() {
   );
 }
 function Detail({ id, open, personRef }) {
+  const media = useMedia();
   const data = pages[id];
   return (
     <section className="wrap section split">
       <div>
         <div className="tag">{data.tag}</div>
         <h2>{data.section}</h2>
+        {data.service && (
+          <Photos items={media("service-" + id)} title={data.service} />
+        )}
         {id === "contact" && (
           <>
             {" "}
@@ -456,6 +484,7 @@ function Detail({ id, open, personRef }) {
   );
 }
 export function Page(props) {
+  const media = useMedia();
   const { id } = props,
     data = pages[id];
   if (id === "index") return <Home open={props.open} />;
@@ -479,13 +508,23 @@ export function Page(props) {
         <Projects />
       ) : id === "gallery" ? (
         <>
+          {media("gallery").length > 0 && (
+            <section className="wrap section">
+              <h1>Gallery</h1>
+              <Photos items={media("gallery")} title="Site work" />
+            </section>
+          )}
           <ProjectVideos />
           <section className="wrap section">
-            <h2>Project illustrations</h2>
+            <h2>Project images</h2>
             <div className="gallery">
               {pages.projects.scenes.map((s) => (
-                <a key={s.photo} href={"/assets/" + s.photo}>
-                  <img src={"/assets/" + s.photo} alt={s.alt} loading="lazy" />
+                <a key={s.photo} href={projectPhoto(media, s)}>
+                  <img
+                    src={projectPhoto(media, s)}
+                    alt={s.name}
+                    loading="lazy"
+                  />
                   <span>
                     {s.name}
                     <i className="arrow-up-right" />

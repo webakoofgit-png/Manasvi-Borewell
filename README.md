@@ -1,29 +1,29 @@
-# MANASVI INFRA ENGINEERING
+# Manasvi Infra Engineering
 
-Use Node 22.12+ or 24. Install dependencies with `npm ci`. Run `npm run dev` for local editing, `npm run check` for lint, tests and the production build, then `npm start` for http://127.0.0.1:4279. Rebuild after changes. The build generates static HTML for every page, legacy redirects, a 404 page and robots.txt.
+React and Vite generate public pages. Node.js and Express serve those pages, /admin, the JSON API and uploaded media. MySQL stores admin logins, session records, media locations, rate limits and customer enquiries. Nodemailer handles password setup and enquiry alerts.
 
-## Deployment
+## Deploy to Hostinger
 
-Deploy the project on a Node host with persistent storage. Run `npm ci`, `npm run build` and `npm start` from the project root. Configure HTTPS on the host. Set runtime HOST and PORT if needed. The default bind address is 127.0.0.1. The Node server handles existing assets, page paths, old .html redirects and POST /api/enquiries. Use a single server instance with a persistent writable LEAD_DIR outside the project. A proxy shares the built-in 30 requests per minute limit across clients on the same upstream socket address. Configure rate limits at the edge when scaling.
+1. Create a [Node.js web app](https://www.hostinger.com/support/how-to-deploy-a-nodejs-website-in-hostinger/) with Express. Use Node 24, install with `npm ci`, build with `npm run build` and start with `npm start` (entry file `server.js`). Upload the project root including package-lock.json. The server needs the source content files, dependencies and generated dist folder. It listens on the supplied PORT.
+2. Create a dedicated MySQL database and user. Import [hostinger/schema.sql](hostinger/schema.sql) using the hosting database manager. Use the database hostname, database name and username shown there. The application needs SELECT, INSERT, UPDATE and DELETE on its tables.
+3. Set the environment variables from [.env.example](.env.example) in hPanel. Use your exact public HTTPS origin for VITE_SITE_URL at build time and runtime, without a path. Redirect alternative domains to that origin. Set VITE_STATIC_ONLY=false. Use MYSQL_SSL=true for a remote TLS connection. Keep credentials in server variables only.
+4. Set UPLOAD_DIR to an absolute, writable, persistent folder outside the deployed source and dist. Verify that it survives a redeploy before adding client media. Back up this folder and MySQL together. Restrict access to backups. Set TRUST_PROXY_HOPS only if the trusted proxy count is known, otherwise rate limits use the socket address.
+5. Set ADMIN_EMAIL to the one permitted administrator. Configure SMTP_HOST, SMTP_PORT, SMTP_USER and SMTP_PASS with a working mailbox. Port 465 uses implicit TLS, other ports use STARTTLS. SMTP_FROM defaults to SMTP_USER. LEAD_EMAIL defaults to the business email in src/business.json.
+6. Visit /admin, choose Forgot password and use ADMIN_EMAIL to receive a one-time setup link. Links expire after 20 minutes. Set a password of at least 10 characters and at most 72 UTF-8 bytes. Changing it invalidates existing sessions. Sessions last eight hours.
+7. Verify a sample quote in the dashboard and mailbox, upload a photo and check the public page, sign out and verify inbox access is closed. Direct forms save before sending email. Unconfirmed alerts remain visible in the inbox without automatic retry. WhatsApp links open an independent conversation.
 
-All forms including dev and preview save direct submissions to enquiries.jsonl in LEAD_DIR, defaulting to .manasvi-borewell in the server user's home directory. Set LEAD_DIR in the process environment, not the Vite file. Read the file privately on the server for follow-up. Restrict access, arrange backups and remove records once no longer needed. Production email notifications are optional. Development and preview never send alerts. WhatsApp actions never submit to the server. Keep test records separate by using a temporary LEAD_DIR.
+## Client workflow
 
-For static-only hosting set VITE_STATIC_ONLY=true before building, configure WhatsApp or phone and deploy dist. Enable directory index files, 404.html and legacy redirects as listed in dist/_redirects. Static-only builds omit direct submissions. Do not deploy only dist with direct submissions enabled.
+The dashboard manages photos and videos only. The developer maintains text, service names and project descriptions. Upload JPG, PNG or WebP photos and MP4 or WebM videos below 50 MB each. The browser converts images to WebP at up to 1920 pixels. Keep original files separately. Removing a custom banner restores the original. Original gallery clips can be hidden or shown. Check hosting upload limits with a typical phone video.
 
-Run `npm run enquiries` on the server with the same LEAD_DIR to see the latest 20 records, newest first. This prints private contact details, so use a private terminal.
+## Development
 
-## Public configuration
+Use Node 22.12+ or 24. Run `npm ci` and `npm run check` for lint, tests and a production build. For the complete app, set server variables and run `npm start`. For local testing only set APP_ORIGIN=http://127.0.0.1:4279 and leave the public VITE_SITE_URL empty or use an HTTPS domain. Node reads the process environment. To use an ignored local file run `node --env-file=.env.local server.js` after building.
 
-Copy .env.example to .env.local. Use international digits only for VITE_PHONE and VITE_WHATSAPP. Set VITE_SITE_URL to the site's HTTPS origin without a path for sitemap.xml, canonical links and absolute social URLs. The build also recognizes SITE_URL, RENDER_EXTERNAL_URL or VERCEL_PROJECT_PRODUCTION_URL in that order. Set REQUIRE_SITE_URL=true in the release environment to prevent publishing without an origin. Without a domain, local builds use relative canonical links and omit the sitemap and absolute social tags. Restart the Node server after each build to refresh compressed responses. Both actions default to the first business phone. Confirm the WhatsApp recipient before launch. Rebuild after editing. Never put secrets in public configuration.
+On this Windows development machine, the ignored .env.development.local points MANASVI_LOCAL_DIR to a dedicated local profile outside the repository. Run npm run dev and visit http://localhost:5173/admin. The development server connects directly to Express and starts the private MySQL instance when needed. The profile contains local credentials and uploads. Keep it out of source control and deployment packages. Local mail and email resets are disabled.
 
-Edit src/business.json with verified details. Use HTTPS for mapsUrl and profileUrl. Adding an address enables LocalBusiness markup. Each entry in areas needs name, a unique slug beginning with area-, and details describing local coverage. Each approved review needs author and text. These generate location pages and published testimonials. Private feedback is never published automatically.
+The integration test uses a disposable MySQL database ending in _test with the schema already imported. Set MYSQL_DATABASE, MYSQL_USER, MYSQL_PASSWORD, MYSQL_HOST and RUN_MYSQL_TESTS=1 and run `npm test`. It writes sample records and uses a stub mailbox. Never point it at production.
 
-Edit src/content.json for guides and services. Each projects.scenes entry links a service slug and photo filename in public/assets. Replace illustrations only with approved photos and update the alt text, project description and illustration flag. Update projects.description and the machinery caption if replacing those illustrations.
+Without MySQL, non-production Node, Vite dev and preview can save test submissions locally in LEAD_DIR, defaulting to .manasvi-borewell in the home directory. These records are separate from MySQL. Use `npm run enquiries` privately for this local file only. To use the Express API during Vite development, run the built server separately, set its APP_ORIGIN to the Vite browser origin and start Vite with DEV_API_URL pointing to the Express server.
 
-The site pushes page_view, call_click, whatsapp_open and enquiry_saved events to window.dataLayer with the page or enquiry type. Connect an analytics container separately if desired. No analytics provider is loaded by default.
-
-## Enquiry email alerts
-
-Set SMTP_HOST, SMTP_USER and SMTP_PASS in the Node host's runtime environment. SMTP_PORT defaults to 465 with implicit TLS. Other ports use mandatory STARTTLS. SMTP_FROM defaults to SMTP_USER and LEAD_EMAIL defaults to the business inbox in src/business.json. Use an authorized sender and a private recipient. Never prefix these variables with VITE_ or put credentials in the repository.
-
-The production server saves each submission before attempting email delivery. If sending fails, it logs the timestamp without contact details. Check the saved records with npm run enquiries after a failure. There is no automatic retry. With SMTP settings absent, only local storage is enabled. Verify delivery with a controlled submission after deployment. Static-only and WhatsApp actions do not trigger mail.
+The legacy static build uses VITE_STATIC_ONLY=true and supports WhatsApp without the admin or direct submissions. The existing Vercel configuration selects this mode. On Hostinger deploy the Express app instead.

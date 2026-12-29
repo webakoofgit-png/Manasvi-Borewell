@@ -1,6 +1,14 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { render, routes, site } from "../.render/render.js";
 const template = await readFile("dist/index.html", "utf8");
+await mkdir("dist/admin", { recursive: true });
+await writeFile(
+  "dist/admin/index.html",
+  template.replace(
+    "</head>",
+    '<title>Manasvi admin</title><meta name="robots" content="noindex,nofollow"></head>',
+  ),
+);
 for (const route of [...routes, "/404"]) {
   let head = "";
   const html = render(route).replace(
@@ -40,7 +48,9 @@ if (site) {
       "</urlset>",
   );
 } else
-  console.warn("Set VITE_SITE_URL for the sitemap, absolute canonical URLs and social previews.");
+  console.warn(
+    "Set VITE_SITE_URL for the sitemap, absolute canonical URLs and social previews.",
+  );
 await writeFile("dist/robots.txt", robots);
 await writeFile(
   "dist/_redirects",

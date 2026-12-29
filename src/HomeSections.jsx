@@ -1,3 +1,4 @@
+import { useMedia, projectPhoto } from "./media";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -49,6 +50,7 @@ export function ProjectGuide() {
   const [selected, setSelected] = useState(0);
   const [, service, title, description, destination, label] =
     equipment[selected];
+  const media = useMedia();
   const scene = pages.projects.scenes.find((item) => item.service === service);
   return (
     <section className="wrap home-block equipment-guide">
@@ -77,8 +79,14 @@ export function ProjectGuide() {
         aria-live="polite"
       >
         <figure>
-          <img loading="lazy" src={"/assets/" + scene.photo} alt={scene.alt} />
-          <figcaption>Site illustration</figcaption>
+          <img
+            loading="lazy"
+            src={projectPhoto(media, scene)}
+            alt={scene.name}
+          />
+          {projectPhoto(media, scene).startsWith("/") && (
+            <figcaption>Site illustration</figcaption>
+          )}
         </figure>
         <div>
           <h3>{title}</h3>

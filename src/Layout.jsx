@@ -98,6 +98,7 @@ export function Header({ active, open }) {
           <Brand />
         </Link>
         <nav
+          aria-label="Main"
           onBlur={(event) => {
             if (
               event.relatedTarget &&
@@ -163,7 +164,11 @@ export function Footer({ open }) {
           </div>
           <div className="footer-columns">
             <div className="footer-company">
-              <Link to="/" className="footer-logo" aria-label="Manasvi home">
+              <Link
+                to="/"
+                className="footer-logo"
+                aria-label="Manasvi Infra Engineering home"
+              >
                 <Brand />
               </Link>
               <p>
@@ -198,6 +203,7 @@ export function Footer({ open }) {
                   knowledge: "Knowledge Centre",
                   faq: "FAQs",
                   testimonials: "Customer Feedback",
+                  privacy: "Privacy notice",
                 }}
               />
             </div>
@@ -258,7 +264,7 @@ export function Footer({ open }) {
           </div>
         </div>
       </footer>
-      <div className="dock">
+      <div className="dock" role="navigation" aria-label="Quick contact">
         {phone ? (
           <a
             className="btn"

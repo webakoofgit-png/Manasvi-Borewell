@@ -4,13 +4,20 @@ React and Vite generate public pages. Node.js and Express serve those pages, /ad
 
 ## Deploy to Hostinger
 
+Deploy from a clean source checkout. Exclude local environment files, output, .playwright-cli, database directories, keys, logs and node_modules from manual uploads. Build on the host with the final domain. Set REQUIRE_SITE_URL=true to reject builds missing a site URL.
+
 1. Create a [Node.js web app](https://www.hostinger.com/support/how-to-deploy-a-nodejs-website-in-hostinger/) with Express. Use Node 24, install with `npm ci`, build with `npm run build` and start with `npm start` (entry file `server.js`). Upload the project root including package-lock.json. The server needs the source content files, dependencies and generated dist folder. It listens on the supplied PORT.
 2. Create a dedicated MySQL database and user. Import [hostinger/schema.sql](hostinger/schema.sql) using the hosting database manager. For existing databases, run the schema again to add site_services. Keep the generated .render directory alongside dist when running server.js. Use the database hostname, database name and username shown there. The application needs SELECT, INSERT, UPDATE and DELETE on its tables.
 3. Set the environment variables from [.env.example](.env.example) in hPanel. Use your exact public HTTPS origin for VITE_SITE_URL at build time and runtime, without a path. Redirect alternative domains to that origin. Set VITE_STATIC_ONLY=false. Use MYSQL_SSL=true for a remote TLS connection. Keep credentials in server variables only.
 4. Set UPLOAD_DIR to an absolute, writable, persistent folder outside the deployed source and dist. Verify that it survives a redeploy before adding client media. Back up this folder and MySQL together. Restrict access to backups. Set TRUST_PROXY_HOPS only if the trusted proxy count is known, otherwise rate limits use the socket address.
 5. Set ADMIN_EMAIL to the one permitted administrator. Configure SMTP_HOST, SMTP_PORT, SMTP_USER and SMTP_PASS with a working mailbox. Port 465 uses implicit TLS, other ports use STARTTLS. SMTP_FROM defaults to SMTP_USER. LEAD_EMAIL defaults to the business email in src/business.json.
-6. Visit /admin, choose Forgot password and use ADMIN_EMAIL to receive a one-time setup link. Links expire after 20 minutes. Set a password of at least 10 characters and at most 72 UTF-8 bytes. Changing it invalidates existing sessions. Sessions last eight hours.
-7. Verify a sample quote in the dashboard and mailbox, upload a photo and check the public page, sign out and verify inbox access is closed. Direct forms save before sending email. Unconfirmed alerts remain visible in the inbox without automatic retry. WhatsApp links open an independent conversation.
+6. Run `npm run release:check` after building, in the runtime environment with access to the persistent folder, MySQL and SMTP. It checks the full-site build, domain, sitemap and metadata, creates and removes a temporary directory under UPLOAD_DIR, checks read access to six tables and verifies SMTP login without sending email. Resolve any failure before release.
+7. Visit /admin, choose Forgot password and use ADMIN_EMAIL to receive a one-time setup link. Links expire after 20 minutes. Set a password of at least 10 characters and at most 72 UTF-8 bytes. Changing it invalidates existing sessions. Sessions last eight hours.
+8. Verify a sample quote in the dashboard and mailbox, upload a photo and check the public page, sign out and verify inbox access is closed. Direct forms save before sending email. Unconfirmed alerts remain visible in the inbox without automatic retry. WhatsApp links open an independent conversation.
+
+### MySQL connection options
+
+For remote MySQL, set MYSQL_SSL=true and use the database hostname on the certificate. If your provider supplies a private CA, point MYSQL_SSL_CA_FILE to its trusted PEM file outside the deployment directory. For a local MySQL server using caching_sha2_password without TLS, MYSQL_SERVER_KEY_FILE can point to the server's trusted public PEM key. This only protects the password exchange. Use TLS for remote traffic. Keep both files outside public and dist. Never upload a private key.
 
 ## Client workflow
 

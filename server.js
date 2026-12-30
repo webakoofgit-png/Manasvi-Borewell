@@ -31,6 +31,7 @@ const types = {
   ".xml": "application/xml",
 };
 const redirects = new Map();
+redirects.set("/favicon.ico", "/assets/mark.webp");
 for (const id of Object.keys(pages)) {
   const path = id === "index" ? "/" : "/" + id;
   if (id !== "index") {
@@ -59,7 +60,16 @@ if (process.env.TRUST_PROXY_HOPS)
 if (process.env.MYSQL_DATABASE) {
   const pool = connect(process.env);
   await mountBackend(app, process.env, pool, notify);
-  const { render, site } = await import("./.render/render.js");
+  const { render, site, storage } = await import("./.render/render.js");
+  if (!storage)
+    throw Error(
+      "Rebuild with VITE_STATIC_ONLY=false for the full Express app.",
+    );
+  if (
+    process.env.VITE_SITE_URL &&
+    site !== process.env.VITE_SITE_URL.replace(/\/$/, "")
+  )
+    throw Error("Rebuild with the same VITE_SITE_URL used at runtime.");
   const template = await readFile(".render/template.html", "utf8");
   app.get(/^\/service-[a-z0-9-]+\/?$/, async (req, res, next) => {
     const route = req.path.replace(/\/$/, "");
@@ -93,6 +103,7 @@ if (process.env.MYSQL_DATABASE) {
   );
   app.all("/api/enquiries", createApi(undefined, notify));
   app.get("/api/media", (req, res) => res.json([]));
+  app.get("/api/services", (req, res) => res.json([]));
   app.get("/api/session", (req, res) => res.json(false));
 }
 const videoSizes = new Map();

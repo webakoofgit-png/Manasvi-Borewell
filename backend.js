@@ -6,6 +6,7 @@ import cookieParser from "cookie-parser";
 import { randomBytes, createHash } from "node:crypto";
 import { join, isAbsolute } from "node:path";
 import { mkdir } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { validate, validEmail } from "./src/enquiries.js";
 import pages from "./src/content.json" with { type: "json" };
 import { mountMedia } from "./uploads.js";
@@ -25,13 +26,20 @@ const token = () => randomBytes(32).toString("hex");
 const digest = (value) => createHash("sha256").update(value).digest("hex");
 const reject = (res, status) => res.status(status).json({ saved: false });
 export function connect(env) {
+  const serverPublicKey =
+    env.MYSQL_SERVER_KEY ||
+    (env.MYSQL_SERVER_KEY_FILE
+      ? readFileSync(env.MYSQL_SERVER_KEY_FILE)
+      : undefined);
+  if (env.MYSQL_SSL_CA_FILE && env.MYSQL_SSL !== "true")
+    throw Error("Set MYSQL_SSL=true when using MYSQL_SSL_CA_FILE");
   return mysql.createPool({
     host: env.MYSQL_HOST || "localhost",
     port: Number(env.MYSQL_PORT || 3306),
-    ...(env.MYSQL_SOCKET && env.MYSQL_SERVER_KEY
+    serverPublicKey,
+    ...(env.MYSQL_SOCKET && serverPublicKey
       ? {
           stream: () => createConnection(env.MYSQL_SOCKET),
-          serverPublicKey: env.MYSQL_SERVER_KEY,
         }
       : { socketPath: env.MYSQL_SOCKET || undefined }),
     user: env.MYSQL_USER,
@@ -41,7 +49,16 @@ export function connect(env) {
     queueLimit: 50,
     charset: "utf8mb4",
     timezone: "Z",
-    ssl: env.MYSQL_SSL === "true" ? { rejectUnauthorized: true } : undefined,
+    ssl:
+      env.MYSQL_SSL === "true"
+        ? {
+            rejectUnauthorized: true,
+            verifyIdentity: true,
+            ...(env.MYSQL_SSL_CA_FILE
+              ? { ca: readFileSync(env.MYSQL_SSL_CA_FILE) }
+              : {}),
+          }
+        : undefined,
   });
 }
 export async function mountBackend(app, env, pool, notify) {

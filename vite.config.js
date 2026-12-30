@@ -4,10 +4,11 @@ import { createApi } from "./api.js";
 import pages from "./src/catalog.js";
 function install(server) {
   if (process.env.DEV_API_URL) return;
-  server.middlewares.use("/api/media", (req, res) => {
-    res.setHeader("Content-Type", "application/json");
-    res.end("[]");
-  });
+  for (const route of ["/api/media", "/api/services"])
+    server.middlewares.use(route, (req, res) => {
+      res.setHeader("Content-Type", "application/json");
+      res.end("[]");
+    });
   const api = createApi();
   server.middlewares.use("/api/enquiries", (req, res, next) =>
     req.method === "POST" ? api(req, res) : next(),

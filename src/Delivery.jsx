@@ -93,6 +93,16 @@ export function Enquiry({ kind, children }) {
     >
       <fieldset disabled={busy}>
         {children}
+        <p>
+          <a
+            className="privacy-link"
+            href="/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Privacy notice (opens in a new tab)
+          </a>
+        </p>
         {storage && (
           <>
             {kind !== "contact" && (
@@ -122,7 +132,10 @@ export function Enquiry({ kind, children }) {
         )}
         {recipient && (
           <>
-            <p>Review your message in WhatsApp before sending.</p>
+            <p>
+              Continuing shares the draft with WhatsApp. Review it before
+              sending.
+            </p>
             <button className="btn green" type="submit" value="chat">
               <i className="message-circle" />
               Continue to WhatsApp

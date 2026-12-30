@@ -511,6 +511,7 @@ nav.open {
   color: #edf3ef;
 }
 .controls button {
+  flex: none;
   border-radius: 50%;
   border: 1px solid currentColor;
   width: 40px;
@@ -551,7 +552,7 @@ nav.open {
 }
 .crossing h2,
 .local-office h2,
-.service-index h2 {
+.service-index > h2 {
   font-size: clamp(30px, 3vw, 46px);
   letter-spacing: -0.035em;
   margin: 14px 0 22px;
@@ -570,7 +571,7 @@ nav.open {
 .crossing .more {
   margin-top: 12px;
 }
-.service-index h2 {
+.service-index > h2 {
   margin: 0 0 36px;
 }
 .disciplines {
@@ -578,7 +579,7 @@ nav.open {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4vw;
 }
-.disciplines h3 {
+.disciplines :is(h2, h3) {
   color: var(--green);
   padding: 0 0 16px;
   border-bottom: 2px solid currentColor;

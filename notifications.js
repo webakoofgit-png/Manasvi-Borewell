@@ -48,6 +48,7 @@ export function createNotifier(env, transport = createTransport) {
         .map(([key, value]) => key + ": " + value)
         .join("\n"),
     });
+  notify.verify = () => mailer.verify();
   notify.reset = (to, link) =>
     mailer.sendMail({
       from: SMTP_FROM || SMTP_USER,

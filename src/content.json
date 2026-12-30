@@ -1,4 +1,21 @@
 {
+  "privacy": {
+    "title": "Enquiry privacy notice | MANASVI INFRA ENGINEERING",
+    "description": "How Manasvi Infra Engineering handles enquiry details, feedback and WhatsApp drafts, and how to request a correction or deletion.",
+    "label": "Privacy notice",
+    "heading": "How we handle your information",
+    "intro": "Share only the information needed to discuss your project. Please leave out identification documents, payment details and passwords.",
+    "tag": "Contact us",
+    "section": "Questions, corrections or deletion",
+    "copy": "To ask about your information, contact us with the date of your request and the phone number or email address you used.",
+    "steps": [
+      ["Direct enquiries", "When you send a form directly, the website stores the details you enter. These may include your name, phone number, email, location, service, project notes or feedback. We use them to respond, prepare quotations and handle feedback."],
+      ["Access and storage", "The site administrator can view submissions in the private inbox. Email alerts can include a copy. Our hosting and email providers process this information to provide these services."],
+      ["How long records remain", "The inbox keeps submissions until the administrator deletes them. Deleting an inbox entry does not remove separate email or backup copies. Contact us to ask about those copies."],
+      ["WhatsApp", "Choosing WhatsApp opens a link containing your draft. WhatsApp receives the draft when the link opens, before you send it. This option does not save a direct enquiry in the website inbox. WhatsApp handles information under its own privacy policy."],
+      ["Site operation", "The website uses an administrator sign-in cookie and temporarily stores hashed network identifiers to limit repeated requests. Opening a map or another external link takes you to a separate service."]
+    ]
+  },
   "well-options": {
     "title": "Borewell inspections, cleaning, recharge and tubewells | MANASVI INFRA ENGINEERING",
     "description": "Prepare questions about camera scanning, cleaning, groundwater recharge and tubewell drilling before requesting a site assessment.",

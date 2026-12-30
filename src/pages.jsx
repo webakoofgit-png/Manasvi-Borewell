@@ -11,6 +11,8 @@ import {
   Award,
   Layers,
   MapPin,
+  Pause,
+  Play,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import pages from "./catalog.js";
@@ -80,6 +82,7 @@ const disciplines = [
   ],
 ];
 function Services({ home }) {
+  const Heading = home ? "h3" : "h2";
   const { catalog: pages, extra } = useCatalog();
   const sections = extra.length
     ? [...disciplines, ["More services", extra.map((row) => row.slug)]]
@@ -91,7 +94,7 @@ function Services({ home }) {
       <div className="disciplines">
         {sections.map(([title, ids]) => (
           <section key={title}>
-            <h3>{title}</h3>
+            <Heading>{title}</Heading>
             {ids.map((id) => (
               <Link key={id} to={path(id)}>
                 <div>
@@ -170,7 +173,8 @@ function HomeBanner({ open }) {
   const [slide, setSlide] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [keyboardFocus, setKeyboardFocus] = useState(false);
-  const paused = reducedMotion || keyboardFocus;
+  const [stopped, setStopped] = useState(false);
+  const paused = reducedMotion || keyboardFocus || stopped;
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
@@ -236,10 +240,8 @@ function HomeBanner({ open }) {
           <h1 className="banner-stack">
             {slides.map(([photo, first, second, last], index) => (
               <span key={photo} aria-hidden={index !== slide}>
-                {first}
-                <br />
-                {second}
-                <br />
+                {first} <br />
+                {second} <br />
                 <span>{last}</span>
               </span>
             ))}
@@ -262,6 +264,15 @@ function HomeBanner({ open }) {
           >
             <ArrowLeft />
           </button>
+          {!reducedMotion && (
+            <button
+              type="button"
+              aria-label={stopped ? "Resume slideshow" : "Pause slideshow"}
+              onClick={() => setStopped(!stopped)}
+            >
+              {stopped ? <Play /> : <Pause />}
+            </button>
+          )}
           <button
             aria-label="Next slide"
             onClick={() => setSlide((slide + 1) % slides.length)}
@@ -403,6 +414,7 @@ function Detail({ id, open, personRef }) {
         {data.service && (
           <Photos items={media("service-" + id)} title={data.service} />
         )}
+        {id === "privacy" && <Contacts />}
         {id === "contact" && (
           <>
             {" "}
@@ -527,11 +539,7 @@ export function Page(props) {
             <div className="gallery">
               {pages.projects.scenes.map((s) => (
                 <a key={s.photo} href={projectPhoto(media, s)}>
-                  <img
-                    src={projectPhoto(media, s)}
-                    alt={s.name}
-                    loading="lazy"
-                  />
+                  <img src={projectPhoto(media, s)} alt="" loading="lazy" />
                   <span>
                     {s.name}
                     <i className="arrow-up-right" />
